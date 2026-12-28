@@ -1,0 +1,70 @@
+{
+  "project": "meeting-room-booking",
+  "source_prd": "ai-factory/fixtures/sample-prd-booking.md",
+  "version": "1.0",
+  "stories": [
+    {
+      "story_id": "US-001",
+      "title": "Book an available meeting room",
+      "role": "Employee",
+      "goal": "book an available meeting room for a specific date and time slot",
+      "benefit": "my team has a reserved space without double-booking",
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-001-1",
+          "gherkin": "Given room R-101 (capacity 8) is free on 2026-05-10 from 09:00 to 10:00, When an Employee submits a booking for R-101 from 09:00 to 10:00, Then the booking is created with status CONFIRMED and an audit record is saved."
+        },
+        {
+          "ac_id": "AC-001-2",
+          "gherkin": "Given a booking request has duration less than 15 minutes, more than 4 hours, not in 15-minute increments, in the past, or more than 30 days ahead, When the Employee submits the booking, Then the system rejects it with HTTP 400 and a validation error message."
+        },
+        {
+          "ac_id": "AC-001-3",
+          "gherkin": "Given room R-101 is already booked on 2026-05-10 from 09:00 to 10:00, When another Employee submits an overlapping booking for R-101 from 09:30 to 10:30, Then the system rejects it with HTTP 409 Conflict."
+        }
+      ]
+    },
+    {
+      "story_id": "US-002",
+      "title": "Cancel an upcoming room booking",
+      "role": "Employee or Office Admin",
+      "goal": "cancel an upcoming meeting room booking",
+      "benefit": "unused rooms become available for other teams",
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-002-1",
+          "gherkin": "Given Employee A owns an upcoming booking B-100 starting in 2 hours, When Employee A or an Office Admin cancels B-100, Then its status changes to CANCELLED and the time slot becomes available."
+        },
+        {
+          "ac_id": "AC-002-2",
+          "gherkin": "Given Employee A owns booking B-100, When Employee B (not Admin) attempts to cancel B-100, Then the system rejects the request with HTTP 403 Forbidden."
+        },
+        {
+          "ac_id": "AC-002-3",
+          "gherkin": "Given booking B-101 has already started or is already CANCELLED, When the owner attempts to cancel B-101, Then the system rejects the request with HTTP 409 Conflict."
+        }
+      ]
+    },
+    {
+      "story_id": "US-003",
+      "title": "Create weekly recurring team bookings",
+      "role": "TeamLead or Admin",
+      "goal": "schedule a weekly recurring meeting room booking for up to 8 occurrences",
+      "benefit": "recurring team ceremonies do not need manual weekly re-booking",
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-003-1",
+          "gherkin": "Given a TeamLead requests a weekly booking for room R-201 for 4 occurrences and all 4 slots are free, When the request is submitted, Then all 4 bookings are created atomically."
+        },
+        {
+          "ac_id": "AC-003-2",
+          "gherkin": "Given a standard Employee requests a recurring booking, When the request is submitted, Then the system rejects it with HTTP 403 Forbidden."
+        },
+        {
+          "ac_id": "AC-003-3",
+          "gherkin": "Given a TeamLead requests 9 occurrences OR occurrence #3 conflicts with an existing booking, When the request is submitted, Then the system rejects the entire request with zero partial bookings created and lists any conflicting dates."
+        }
+      ]
+    }
+  ]
+}
