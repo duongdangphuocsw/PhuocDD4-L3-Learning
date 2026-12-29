@@ -1,6 +1,6 @@
 # Plan: Concurrent L3 Roadmap & AI Factory Build
 
-> **Priority:** Complete 100% of [roadmap.md](file:///Users/mac/Documents/Code/Projects/PhuocDD4-L3-Learning/roadmap.md) first, while concurrently building the **AI Factory Core** from [PROJECT_IDEA.md](file:///Users/mac/Documents/Code/Projects/PhuocDD4-L3-Learning/PROJECT_IDEA.md) (MVP scope: **Idea → PRD → User Stories + AC → Test Cases** + `RunnerAdapter` architecture).
+> **Priority:** Complete 100% of [roadmap.md](./roadmap.md) first, while concurrently building the **AI Factory Core** from [PROJECT_IDEA.md](./PROJECT_IDEA.md) (MVP scope: **Idea → PRD → User Stories + AC → Test Cases** + `RunnerAdapter` architecture).
 > Remaining platform layers (Web UI, Auth/RBAC, Dashboards, Dev/QA Sandboxes, Enterprise) are built **after** the roadmap is complete.
 
 ---

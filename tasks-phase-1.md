@@ -1,6 +1,6 @@
 # Phase 1 Tasks: Digital Worker Skills & Lifecycle (`S03`–`S07`)
 
-> **Mục tiêu:** Hoàn thành toàn bộ module **Skill** trong [roadmap.md](file:///Users/mac/Documents/Code/Projects/PhuocDD4-L3-Learning/roadmap.md) (`S03`–`S07`, bao gồm các mentor checkpoint `S05` và `S07`), đồng thời xây dựng 2 **AI Factory Digital Worker Skills** thật:
+> **Mục tiêu:** Hoàn thành toàn bộ module **Skill** trong [roadmap.md](./roadmap.md) (`S03`–`S07`, bao gồm các mentor checkpoint `S05` và `S07`), đồng thời xây dựng 2 **AI Factory Digital Worker Skills** thật:
 > 1. `ba-story-factory` — chuyển đổi PRD / feature brief thành Epics, User Stories (đạt chuẩn INVEST) và Gherkin Acceptance Criteria (AC).
 > 2. `qc-test-case-gen` — chuyển đổi User Stories + AC đã duyệt thành Test Cases (positive, negative, boundary) có traceability rõ ràng.
 >
@@ -45,12 +45,14 @@ ai-factory/
 ### Các bước thực hiện
 - [x] Tạo `ai-factory/fixtures/sample-prd-booking.md` (PRD 1 trang gồm 3 tính năng, các ràng buộc và edge cases).
 - [x] Tạo `ai-factory/fixtures/sample-stories-booking.json` (3 stories với ID `US-001`..`US-003` và Gherkin `Given/When/Then` AC).
-- [x] Symlink `ai-factory/skills/ba-story-factory` và `ai-factory/skills/qc-test-case-gen` vào `.gemini/skills/` để agent harness local nhận diện và test trực tiếp:
+- [x] Symlink `ai-factory/skills/ba-story-factory` và `ai-factory/skills/qc-test-case-gen` vào `.gemini/skills/` (dùng đường dẫn tương đối để portable trên mọi máy/CI) để agent harness local nhận diện và test trực tiếp:
   ```bash
-  ln -s "$(pwd)/ai-factory/skills/ba-story-factory" .gemini/skills/ba-story-factory
-  ln -s "$(pwd)/ai-factory/skills/qc-test-case-gen" .gemini/skills/qc-test-case-gen
+  ./.gemini/scripts/sync-skills.sh
+  # tương đương:
+  # ln -sfn ../../ai-factory/skills/ba-story-factory .gemini/skills/ba-story-factory
+  # ln -sfn ../../ai-factory/skills/qc-test-case-gen .gemini/skills/qc-test-case-gen
   ```
-- [x] Mở sẵn [.gemini/coding-convention.md](file:///Users/mac/Documents/Code/Projects/PhuocDD4-L3-Learning/.gemini/coding-convention.md) — mọi Python script ở `S05` phải tuân thủ convention này.
+- [x] Mở sẵn [.gemini/coding-convention.md](./.gemini/coding-convention.md) — mọi Python script ở `S05` phải tuân thủ convention này.
 
 ---
 
@@ -130,7 +132,7 @@ Skill chạy bằng chính tools và permissions của agent. Tư duy quan trọ
 ### Cách học hiệu quả
 1. **Kiểm toán mọi tool skill chạm tới:** Với từng tool (`read_file`, `write_file`, `run_command`), tự hỏi: *"Nếu bị prompt injection hoặc model ảo giác ngay tại bước này, hậu quả tệ nhất là gì?"*
 2. **Thiết kế script như một lớp guardrail:** Validate input ngay ở biên, khoá đường dẫn output trong một thư mục allow-list (chặn `../` path traversal), và trả về thông báo lỗi có cấu trúc rõ ràng (`exit code != 0`) để vòng tự sửa ở Step 4 (`S06`) biết chính xác cần sửa trường nào.
-3. **Đối chiếu script với [.gemini/coding-convention.md](file:///Users/mac/Documents/Code/Projects/PhuocDD4-L3-Learning/.gemini/coding-convention.md)** (SRP, early returns, báo lỗi tường minh, không hardcode secret/path, có unit tests).
+3. **Đối chiếu script với [.gemini/coding-convention.md](./.gemini/coding-convention.md)** (SRP, early returns, báo lỗi tường minh, không hardcode secret/path, có unit tests).
 
 ### Các bước thực hành
 - [ ] Tạo `ai-factory/skills/qc-test-case-gen/scripts/validate_test_cases.py`:
@@ -226,4 +228,4 @@ Skill cũng xuống cấp như code khi model thay đổi hoặc quy chuẩn c�
 - [ ] `S05` *(Checkpoint)* — Hoàn thiện `validate_test_cases.py`, `export_test_cases.py`, unit tests và bảng quyền sẵn sàng cho mentor duyệt.
 - [ ] `S03` — Hoàn thiện đánh giá baseline vs có skill, test trigger, test từ chối an toàn và review script.
 - [ ] `S07` *(Checkpoint)* — Có owner, semver, `CHANGELOG.md` và PR `v1.1.0` kèm kết quả eval sẵn sàng cho mentor duyệt.
-- [ ] Cập nhật trạng thái hoàn thành trong [roadmap.md](file:///Users/mac/Documents/Code/Projects/PhuocDD4-L3-Learning/roadmap.md) và [plan.md](file:///Users/mac/Documents/Code/Projects/PhuocDD4-L3-Learning/plan.md) sau khi xong.
+- [ ] Cập nhật trạng thái hoàn thành trong [roadmap.md](./roadmap.md) và [plan.md](./plan.md) sau khi xong.

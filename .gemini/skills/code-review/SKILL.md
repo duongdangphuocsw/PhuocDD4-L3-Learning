@@ -1,10 +1,15 @@
 ---
 name: code-review
 description: >-
-  Review code changes, diffs, files, or the coding convention document for bugs,
-  security issues, maintainability, and adherence to project conventions. Use when
-  the user asks to review code changes, check a PR/diff, audit a file against
-  coding conventions, or review the coding convention file itself.
+  Review source code changes, git diffs, pull requests, scripts, or the coding
+  convention document for bugs, security issues, maintainability, and adherence
+  to project coding conventions. Use when the user asks to review code or a
+  PR/diff, audit scripts against coding-convention.md, or review the coding
+  convention file itself. Do NOT use for converting PRDs into user stories
+  (use ba-story-factory), generating QA test cases from stories/AC (use
+  qc-test-case-gen), auditing roadmap submission dossiers against roadmap.md
+  rubrics (use checkpoint-review), or answering general programming theory
+  questions without concrete code or conventions to review.
 ---
 
 # Code Review Skill
