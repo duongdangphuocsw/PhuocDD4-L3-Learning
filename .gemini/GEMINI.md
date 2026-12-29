@@ -29,3 +29,10 @@ This repository implements the **L3 Learning Roadmap** ([roadmap.md](../roadmap.
 All code and scripts written or reviewed in this repository must comply with [coding-convention.md](./coding-convention.md):
 
 @./coding-convention.md
+
+## 4. Response Style
+
+- Avoid long paragraphs. Use short sentences with clear line breaks.
+- Use `-` and `+` bullets to organize points and sub-points.
+- Use simple, plain English words, while keeping technical and domain glossary terms unchanged.
+
