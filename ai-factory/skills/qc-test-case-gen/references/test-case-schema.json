@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-factory.local/schemas/test-case-schema.json",
+  "title": "QC Test Case Suite",
+  "description": "Structured QA test cases derived from approved User Stories and Gherkin Acceptance Criteria.",
+  "type": "object",
+  "required": ["project", "source_stories", "test_cases"],
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_stories": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "tc_id",
+          "story_id",
+          "ac_ref",
+          "type",
+          "preconditions",
+          "steps",
+          "expected_result",
+          "priority"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "tc_id": {
+            "type": "string",
+            "pattern": "^TC-[0-9]{3,}$",
+            "description": "Unique test case identifier (e.g., TC-001)."
+          },
+          "story_id": {
+            "type": "string",
+            "pattern": "^US-[0-9]{3,}$",
+            "description": "Source User Story ID (e.g., US-001)."
+          },
+          "ac_ref": {
+            "type": "string",
+            "pattern": "^AC-[0-9]{3,}-[0-9]+$",
+            "description": "Source Acceptance Criteria ID (e.g., AC-001-1)."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional short human-readable summary of the test case."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["positive", "negative", "boundary"],
+            "description": "Test scenario category."
+          },
+          "preconditions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Required system state or test data before executing steps."
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Ordered, executable actions to run the test."
+          },
+          "expected_result": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Observable, verifiable outcome (status code, state change, message)."
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2"],
+            "description": "Execution priority: P0 (critical/blocker), P1 (core/negative/boundary), P2 (minor edge)."
+          }
+        }
+      }
+    },
+    "blocked_stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["story_id", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "unresolved_errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

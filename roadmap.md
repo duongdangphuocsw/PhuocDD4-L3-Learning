@@ -97,6 +97,7 @@ Skill chạy bằng công cụ và quyền của agent. Chọn mức tự do ph�
 - [ ] Thao tác dễ hỏng hoặc phá huỷ chạy bằng script cố định, không để agent tự ứng biến
 
 ### S06: Skill instructions: workflows & feedback loops
+> **Trạng thái:** ✅ Đã xong
 
 Viết phần thân skill như cách một người giỏi làm việc đó.
 **Bài mẫu:** Skill sinh test case.
@@ -104,8 +105,8 @@ Viết phần thân skill như cách một người giỏi làm việc đó.
 **Cần nộp:** Link `SKILL.md` có đủ các bước, kèm log một lần chạy có vòng sửa lỗi.
 
 **Tự kiểm trước khi nộp:**
-- [ ] Có các bước theo thứ tự và điểm ra quyết định
-- [ ] Vòng kiểm tra rồi sửa có giới hạn số lần
+- [x] Có các bước theo thứ tự và điểm ra quyết định
+- [x] Vòng kiểm tra rồi sửa có giới hạn số lần
 
 ### S07: Skill distribution & lifecycle
 > **Loại:** Checkpoint (mentor duyệt)

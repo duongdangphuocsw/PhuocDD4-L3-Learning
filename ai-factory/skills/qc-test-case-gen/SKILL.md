@@ -16,8 +16,69 @@ description: >-
 
 Digital worker skill for QC/QA Engineers in the AI Factory MVP pipeline (`User Stories + AC -> Traceable Test Cases`).
 
-> Note: Full step-by-step workflow, JSON schema, and bounded self-fix loop are built in Task 2 (`S06`) and deterministic scripts in Task 3 (`S05`).
+## Reference Schema
 
-## Scope
-- Input: Approved User Stories + Gherkin Acceptance Criteria (e.g., `sample-stories-booking.json`).
-- Output: Structured positive, negative, and boundary test cases mapped to `story_id` and `ac_ref`.
+Load and follow [references/test-case-schema.json](./references/test-case-schema.json) for all structured JSON output. Do not invent undocumented fields.
+
+## Workflow
+
+Execute these 4 steps in order. Do not skip gates or self-verification.
+
+### Step 1 — Intake & Completeness Gate
+
+1. Read the input User Stories and Gherkin Acceptance Criteria (for example, `ai-factory/fixtures/sample-stories-booking.json`).
+2. Verify every story has:
+   - A non-empty `story_id` (e.g., `US-001`).
+   - At least one testable Acceptance Criterion (`ac_id` + concrete `Given/When/Then` or verifiable rule).
+3. **Decision Point — Completeness Gate:**
+   - **If all stories are complete:** Proceed to Step 2.
+   - **If any story has missing, empty, or untestable AC** (e.g., vague wording with no observable outcome or missing required constraints):
+     - **Do NOT invent requirements or fabricate test cases** for that story.
+     - Record it in `blocked_stories` with `story_id` and exact `reason` (listing what AC is missing).
+     - If **no** valid stories remain, **STOP** immediately and return the Missing AC Report so the BA/user can clarify.
+     - If valid stories remain, continue Step 2 only for valid stories and report `blocked_stories` alongside the output.
+
+### Step 2 — Coverage Matrix Draft
+
+1. For each valid story and each `ac_id`, draft a compact coverage matrix before writing full JSON:
+   - Map every `ac_id` to at least 1 test case.
+   - Cover all 3 categories across each story (and per AC where applicable):
+     - `positive`: valid happy-path behavior.
+     - `negative`: invalid input, unauthorized role, or state conflict.
+     - `boundary`: exact min/max limits, off-by-one values, or state-transition edges.
+2. **Decision Point — Boundary Derivation:**
+   - When an AC defines explicit numeric/time limits (e.g., `15 min` to `4 hours`, `30 days ahead`, `max 8 occurrences`), test exact boundary values (`15 min`, `240 min`, `8`) and off-by-one invalid values (`14 min`, `245 min`, `9`).
+   - When an AC has no numeric limit, derive boundary cases from state transitions or role boundaries — never fabricate arbitrary numbers not present in the AC.
+
+### Step 3 — Generate Structured Output
+
+1. Convert the coverage matrix into a single JSON object matching [references/test-case-schema.json](./references/test-case-schema.json).
+2. Required fields for every test case:
+   - `tc_id` (`TC-001`, `TC-002`, ...)
+   - `story_id`
+   - `ac_ref`
+   - `type` (`positive` | `negative` | `boundary`)
+   - `preconditions` (non-empty list)
+   - `steps` (non-empty ordered list)
+   - `expected_result` (observable outcome, status code, or state change)
+   - `priority` (`P0` | `P1` | `P2`)
+
+### Step 4 — Verification & Bounded Self-Fix Loop (`MAX_ITERATIONS = 3`)
+
+Initialize `iteration = 1`. Run the verification checklist below on the generated JSON:
+
+- **(a) Schema validity:** Valid JSON, all required fields present, enums valid (`type`, `priority`), `preconditions` and `steps` non-empty, no extra undeclared fields.
+- **(b) 100% AC traceability:** Every valid input `ac_id` appears in at least one `ac_ref`, and every `story_id` / `ac_ref` matches an actual input story/AC.
+- **(c) Type coverage:** Every valid story includes at least 1 `positive`, 1 `negative`, and 1 `boundary` test case.
+- **(d) Unique IDs:** All `tc_id` values are unique.
+
+**Decision Point — Loop Control:**
+- **Pass (0 errors):** Stop the loop and return the final JSON plus a brief coverage summary.
+- **Fail & `iteration < 3`:**
+  1. Log the exact failing check(s) and affected `tc_id` / `story_id` / `ac_id`.
+  2. Patch **only** the failing items (do not rewrite already passing test cases).
+  3. Increment `iteration` (`iteration += 1`) and re-run Step 4.
+- **Fail & `iteration == 3` (Hard Stop):**
+  1. Stop immediately — do not loop further.
+  2. Return the best available draft JSON with `unresolved_errors` listing every remaining failure and why it could not be resolved.
+

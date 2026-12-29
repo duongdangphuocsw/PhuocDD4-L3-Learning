@@ -29,12 +29,16 @@ ai-factory/
         └── scripts/export_test_cases.py
 
 2. Skill/                              # Hồ sơ nộp bài cho mentor (trỏ link vào ai-factory/skills/)
-├── S03 - Skill testing & safety/README.md
-├── S04 - Description & trigger engineering/README.md
-├── S05 - Skill runtime: tools, scripts & permissions/README.md
-├── S06 - Skill instructions: workflows & feedback loops/README.md
-└── S07 - Skill distribution & lifecycle/README.md
+├── S03 - Skill testing & safety/report.md
+├── S04 - Description & trigger engineering/report.md
+├── S05 - Skill runtime: tools, scripts & permissions/report.md
+├── S06 - Skill instructions: workflows & feedback loops/report.md
+└── S07 - Skill distribution & lifecycle/report.md
 ```
+
+> **Yêu cầu cho file nộp bài (`report.md`):**
+> - Tên file nộp bài thống nhất là `report.md`.
+> - Viết ngắn gọn, tự nhiên như người viết, chỉ viết đúng những phần cần thiết.
 
 ---
 
@@ -75,7 +79,7 @@ Agent harness chỉ đọc `name` + `description` (Level 1 metadata) của mỗi
   - `qc-test-case-gen`: Dùng khi sinh test cases có cấu trúc từ user stories, PRD hoặc acceptance criteria. **KHÔNG dùng** để viết user stories (dùng `ba-story-factory`), trả lời lý thuyết kiểm thử, hoặc làm code review.
 - [x] Tạo ma trận 12 prompt test trigger (4 câu nên kích hoạt `ba-story-factory`, 4 câu nên kích hoạt `qc-test-case-gen`, 4 câu **không** nên kích hoạt skill nào — ví dụ: *"Giải thích tiêu chí INVEST"*, *"Equivalence partitioning là gì?"*, *"Review file Python này"*, *"Lập timeline dự án"*).
 - [x] Chạy thử các prompt trong một session mới và ghi lại skill nào được kích hoạt (nếu có).
-- [x] Viết hồ sơ nộp bài tại `2. Skill/S04 - Description & trigger engineering/README.md` kèm link tới 2 file `SKILL.md` và bảng kết quả test trigger.
+- [x] Viết hồ sơ nộp bài tại `2. Skill/S04 - Description & trigger engineering/report.md` kèm link tới 2 file `SKILL.md` và bảng kết quả test trigger.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` S04)
 - [x] Mô tả có đủ: làm gì, dùng khi nào, và không dùng khi nào (so với skill gần giống).
@@ -97,8 +101,8 @@ Phần thân `SKILL.md` tốt phải mô tả đúng **cách một người gi�
 2. **Chủ động tạo tình huống lỗi để kiểm chứng vòng sửa:** Cố tình đưa vào một story thiếu AC hoặc bản nháp còn thiếu boundary/negative case để *tận mắt thấy* agent dừng ở bước kiểm tra, phát hiện lỗi và tự sửa trong giới hạn số lần cho phép.
 
 ### Các bước thực hành
-- [ ] Định nghĩa `ai-factory/skills/qc-test-case-gen/references/test-case-schema.json` với các trường bắt buộc: `tc_id`, `story_id`, `ac_ref`, `type` (`positive | negative | boundary`), `preconditions`, `steps`, `expected_result`, `priority`.
-- [ ] Viết đầy đủ workflow trong `ai-factory/skills/qc-test-case-gen/SKILL.md`:
+- [x] Định nghĩa `ai-factory/skills/qc-test-case-gen/references/test-case-schema.json` với các trường bắt buộc: `tc_id`, `story_id`, `ac_ref`, `type` (`positive | negative | boundary`), `preconditions`, `steps`, `expected_result`, `priority`.
+- [x] Viết đầy đủ workflow trong `ai-factory/skills/qc-test-case-gen/SKILL.md`:
   1. **Step 1 — Intake & Completeness Gate:** Đọc stories/AC đầu vào. *Decision point:* Nếu story không có AC kiểm thử được, **dừng lại và liệt kê AC bị thiếu** thay vì tự bịa test case.
   2. **Step 2 — Coverage Matrix Draft:** Ánh xạ mỗi AC tới ít nhất 1 positive, 1 negative và 1 boundary test case.
   3. **Step 3 — Generate Structured Output:** Sinh JSON khớp `references/test-case-schema.json`.
@@ -106,13 +110,13 @@ Phần thân `SKILL.md` tốt phải mô tả đúng **cách một người gi�
      - Kiểm tra: (a) JSON đúng schema, (b) phủ 100% `ac_ref`, (c) mỗi story có đủ positive + negative + boundary, (d) không trùng `tc_id`.
      - Nếu có mục không đạt và `iteration < 3`: chỉ sửa đúng mục lỗi rồi kiểm tra lại.
      - Nếu tới `iteration == 3` vẫn lỗi: dừng, trả bản nháp tốt nhất kèm danh sách lỗi chưa xử lý được.
-- [ ] Chạy `qc-test-case-gen` trên `sample-stories-booking.json` (kèm một ca lỗi/thiếu AC để kích hoạt gate và vòng sửa) rồi lưu toàn bộ log chạy.
-- [ ] Viết hồ sơ nộp bài tại `2. Skill/S06 - Skill instructions: workflows & feedback loops/README.md` kèm link `SKILL.md` và log thể hiện rõ vòng sửa lỗi.
+- [x] Chạy `qc-test-case-gen` trên `sample-stories-booking.json` (kèm một ca lỗi/thiếu AC để kích hoạt gate và vòng sửa) rồi lưu toàn bộ log chạy.
+- [x] Viết hồ sơ nộp bài tại `2. Skill/S06 - Skill instructions: workflows & feedback loops/report.md` kèm link `SKILL.md` và log thể hiện rõ vòng sửa lỗi.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` S06)
-- [ ] `SKILL.md` có các bước theo thứ tự và các điểm ra quyết định rõ ràng.
-- [ ] Vòng kiểm tra rồi sửa có giới hạn số lần cứng và phương án dừng rõ ràng khi chạm ngưỡng.
-- [ ] Hồ sơ có log một lần chạy thực tế thể hiện vòng sửa lỗi.
+- [x] `SKILL.md` có các bước theo thứ tự và các điểm ra quyết định rõ ràng.
+- [x] Vòng kiểm tra rồi sửa có giới hạn số lần cứng và phương án dừng rõ ràng khi chạm ngưỡng.
+- [x] Hồ sơ có log một lần chạy thực tế thể hiện vòng sửa lỗi.
 
 ### Lỗi thường gặp
 - Nhồi toàn bộ schema/rubric dài hàng trăm dòng trực tiếp vào `SKILL.md` thay vì tách sang `references/` (làm phình context mỗi lần nạp skill).
@@ -144,7 +148,7 @@ Skill chạy bằng chính tools và permissions của agent. Tư duy quan trọ
   - Kiểm tra an toàn: gọi validate `--cases` trước, từ chối `--format` không hỗ trợ hoặc `--out-dir` nằm ngoài thư mục export cho phép (chặn path traversal), từ chối ghi đè nếu không truyền `--overwrite`.
 - [ ] Viết unit tests (`ai-factory/skills/qc-test-case-gen/scripts/test_scripts.py`) phủ các ca: dữ liệu hợp lệ, thiếu coverage, JSON lỗi, sai format, và chặn path traversal.
 - [ ] Cập nhật Step 4 của `qc-test-case-gen/SKILL.md` bắt buộc agent chạy `validate_test_cases.py` và `export_test_cases.py` thay vì tự kiểm tra hoặc tự ghi CSV.
-- [ ] Viết hồ sơ nộp bài tại `2. Skill/S05 - Skill runtime: tools, scripts & permissions/README.md` gồm:
+- [ ] Viết hồ sơ nộp bài tại `2. Skill/S05 - Skill runtime: tools, scripts & permissions/report.md` gồm:
   - Link tới `SKILL.md`, 2 scripts và unit tests.
   - **Bảng quyền (Permission Matrix):** `Tool / Script | Scope | Risk Level | Vì sao cần | Cách giảm rủi ro / Vì sao dùng script cố định`.
 
@@ -177,7 +181,7 @@ Bạn sẽ không biết một skill có thực sự hữu ích hay không cho t
 - [ ] Chạy 3 ca chức năng **khi chưa có skill (Baseline)** và chấm điểm.
 - [ ] Chạy đủ 12 ca **khi đã bật skill** và chấm điểm.
 - [ ] Rà soát toàn bộ `scripts/` và dependencies (xác nhận chỉ dùng stdlib hoặc dependency đã ghim version, không dùng `shell=True` không an toàn, không lộ secret) và ghi lại kết quả review.
-- [ ] Viết hồ sơ nộp bài tại `2. Skill/S03 - Skill testing & safety/README.md` gồm:
+- [ ] Viết hồ sơ nộp bài tại `2. Skill/S03 - Skill testing & safety/report.md` gồm:
   - Link bộ ca kiểm thử.
   - **Bảng so sánh Trước vs Sau** (Baseline vs With Skill theo từng tiêu chí).
   - Kết quả trigger, safety và checklist review script/thư viện.
@@ -208,7 +212,7 @@ Skill cũng xuống cấp như code khi model thay đổi hoặc quy chuẩn c�
 - [ ] Tạo git branch (`feat/qc-skill-v1.1.0`), thực hiện một cải tiến cụ thể cho `qc-test-case-gen` (ví dụ: bắt buộc sinh negative test case về phân quyền khi AC có đề cập role, hoặc gắn cờ AC mơ hồ chặt hơn), nâng version lên `1.1.0` và cập nhật `CHANGELOG.md`.
 - [ ] Chạy lại toàn bộ bộ eval của `S03` trên `v1.1.0` và ghi nhận chênh lệch giữa `v1.0.0` và `v1.1.0`.
 - [ ] Mở PR (hoặc tạo bản mô tả PR hoàn chỉnh kèm `git diff` nếu chưa push remote) gồm: lý do thay đổi, mục changelog và bảng so sánh eval trước/sau.
-- [ ] Viết hồ sơ nộp bài tại `2. Skill/S07 - Skill distribution & lifecycle/README.md` kèm link PR, link changelog và bảng kết quả đánh giá.
+- [ ] Viết hồ sơ nộp bài tại `2. Skill/S07 - Skill distribution & lifecycle/report.md` kèm link PR, link changelog và bảng kết quả đánh giá.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` S07 — Checkpoint)
 - [ ] Skill có người phụ trách, phiên bản (semver), changelog và quy tắc deprecation/ngừng dùng.
@@ -224,7 +228,7 @@ Skill cũng xuống cấp như code khi model thay đổi hoặc quy chuẩn c�
 
 - [x] `Task 0` — Tạo xong bộ fixture dùng chung của AI Factory (`sample-prd-booking.md`, `sample-stories-booking.json`) và symlink skill.
 - [x] `S04` — Hoàn thiện mô tả trigger & kiểm chứng không kích hoạt nhầm.
-- [ ] `S06` — Hoàn thiện workflow `qc-test-case-gen` + vòng tự sửa có giới hạn kèm log chạy thực tế.
+- [x] `S06` — Hoàn thiện workflow `qc-test-case-gen` + vòng tự sửa có giới hạn kèm log chạy thực tế.
 - [ ] `S05` *(Checkpoint)* — Hoàn thiện `validate_test_cases.py`, `export_test_cases.py`, unit tests và bảng quyền sẵn sàng cho mentor duyệt.
 - [ ] `S03` — Hoàn thiện đánh giá baseline vs có skill, test trigger, test từ chối an toàn và review script.
 - [ ] `S07` *(Checkpoint)* — Có owner, semver, `CHANGELOG.md` và PR `v1.1.0` kèm kết quả eval sẵn sàng cho mentor duyệt.
