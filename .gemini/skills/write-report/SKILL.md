@@ -18,7 +18,7 @@ Use [report-template.md](./references/report-template.md). Keep headings in Engl
 - `# <ID>: <Tiêu đề>` + one-line `Status: Done | Partial (<phần còn thiếu>)`.
 - `## Submission`: one relative link per `Cần nộp` item.
 - `## Steps`: short numbered steps of what was done (optional short sub-bullets).
-- `## Result`: short bullets of outcomes and test/verification summary.
+- `## Result`: short bullets of outcomes.
 - `## Blockers` (optional): include only if there are blockers or missing parts; omit otherwise.
 - `## Evidence`: one small table or one short log (max ~25 lines, key lines only).
 - No self-check, no notes, no prose paragraphs, no copied code.
