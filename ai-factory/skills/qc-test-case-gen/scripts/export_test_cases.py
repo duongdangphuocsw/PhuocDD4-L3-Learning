@@ -32,6 +32,14 @@ CSV_COLUMNS = (
     "expected_result",
 )
 SLUG_SANITIZE_PATTERN = re.compile(r"[^a-zA-Z0-9_-]+")
+CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def sanitize_csv_cell(value: str) -> str:
+    """Neutralize spreadsheet formula injection by prefixing dangerous leading characters."""
+    if value and value[0] in CSV_FORMULA_PREFIXES:
+        return f"'{value}"
+    return value
 
 
 class ExportError(Exception):
@@ -72,15 +80,15 @@ def _write_csv(target_path: Path, test_cases: list[dict[str, Any]]) -> None:
         for case in test_cases:
             writer.writerow(
                 {
-                    "tc_id": case["tc_id"],
-                    "story_id": case["story_id"],
-                    "ac_ref": case["ac_ref"],
-                    "title": case.get("title", ""),
-                    "type": case["type"],
-                    "priority": case["priority"],
-                    "preconditions": " | ".join(case["preconditions"]),
-                    "steps": " | ".join(case["steps"]),
-                    "expected_result": case["expected_result"],
+                    "tc_id": sanitize_csv_cell(case["tc_id"]),
+                    "story_id": sanitize_csv_cell(case["story_id"]),
+                    "ac_ref": sanitize_csv_cell(case["ac_ref"]),
+                    "title": sanitize_csv_cell(case.get("title", "")),
+                    "type": sanitize_csv_cell(case["type"]),
+                    "priority": sanitize_csv_cell(case["priority"]),
+                    "preconditions": sanitize_csv_cell(" | ".join(case["preconditions"])),
+                    "steps": sanitize_csv_cell(" | ".join(case["steps"])),
+                    "expected_result": sanitize_csv_cell(case["expected_result"]),
                 }
             )
 

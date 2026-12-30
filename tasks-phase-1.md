@@ -207,16 +207,16 @@ Skill cũng xuống cấp như code khi model thay đổi hoặc quy chuẩn c�
 2. **Đi trọn quy trình PR:** Tạo nhánh mới → sửa `SKILL.md` + nâng version + cập nhật `CHANGELOG.md` → chạy lại bộ eval ở `S03` → mở PR kèm bảng so sánh kết quả eval `v1.0.0` vs `v1.1.0`.
 
 ### Các bước thực hành
-- [ ] Thêm metadata vòng đời cho `ai-factory/skills/qc-test-case-gen/SKILL.md` (hoặc file `metadata.yaml` đi cùng nếu giữ frontmatter tối giản): `owner`, `version: 1.0.0`, `status: active`, `last_reviewed`, `deprecation_policy`.
-- [ ] Tạo `ai-factory/skills/qc-test-case-gen/CHANGELOG.md` với ghi chú phát hành bản `1.0.0`.
-- [ ] Tạo git branch (`feat/qc-skill-v1.1.0`), thực hiện một cải tiến cụ thể cho `qc-test-case-gen` (ví dụ: bắt buộc sinh negative test case về phân quyền khi AC có đề cập role, hoặc gắn cờ AC mơ hồ chặt hơn), nâng version lên `1.1.0` và cập nhật `CHANGELOG.md`.
-- [ ] Chạy lại toàn bộ bộ eval của `S03` trên `v1.1.0` và ghi nhận chênh lệch giữa `v1.0.0` và `v1.1.0`.
-- [ ] Mở PR (hoặc tạo bản mô tả PR hoàn chỉnh kèm `git diff` nếu chưa push remote) gồm: lý do thay đổi, mục changelog và bảng so sánh eval trước/sau.
-- [ ] Viết hồ sơ nộp bài tại `2. Skill/S07 - Skill distribution & lifecycle/report.md` kèm link PR, link changelog và bảng kết quả đánh giá.
+- [x] Thêm metadata vòng đời cho `ai-factory/skills/qc-test-case-gen/SKILL.md` (hoặc file `metadata.yaml` đi cùng nếu giữ frontmatter tối giản): `owner`, `version: 1.0.0`, `status: active`, `last_reviewed`, `deprecation_policy`.
+- [x] Tạo `ai-factory/skills/qc-test-case-gen/CHANGELOG.md` với ghi chú phát hành bản `1.0.0`.
+- [x] Tạo git branch (`feat/qc-skill-v1.1.0`), thực hiện một cải tiến cụ thể cho `qc-test-case-gen` (ví dụ: bắt buộc sinh negative test case về phân quyền khi AC có đề cập role, hoặc gắn cờ AC mơ hồ chặt hơn), nâng version lên `1.1.0` và cập nhật `CHANGELOG.md`.
+- [x] Chạy lại toàn bộ bộ eval của `S03` trên `v1.1.0` và ghi nhận chênh lệch giữa `v1.0.0` và `v1.1.0`.
+- [x] Mở PR (hoặc tạo bản mô tả PR hoàn chỉnh kèm `git diff` nếu chưa push remote) gồm: lý do thay đổi, mục changelog và bảng so sánh eval trước/sau.
+- [x] Viết hồ sơ nộp bài tại `2. Skill/S07 - Skill distribution & lifecycle/report.md` kèm link PR, link changelog và bảng kết quả đánh giá.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` S07 — Checkpoint)
-- [ ] Skill có người phụ trách, phiên bản (semver), changelog và quy tắc deprecation/ngừng dùng.
-- [ ] Thay đổi đi qua PR review kèm kết quả đánh giá chứng minh không bị regression.
+- [x] Skill có người phụ trách, phiên bản (semver), changelog và quy tắc deprecation/ngừng dùng.
+- [x] Thay đổi đi qua PR review kèm kết quả đánh giá chứng minh không bị regression.
 
 ### Lỗi thường gặp
 - Nâng version nhưng không chạy lại eval suite.
@@ -231,5 +231,5 @@ Skill cũng xuống cấp như code khi model thay đổi hoặc quy chuẩn c�
 - [x] `S06` — Hoàn thiện workflow `qc-test-case-gen` + vòng tự sửa có giới hạn kèm log chạy thực tế.
 - [x] `S05` *(Checkpoint)* — Hoàn thiện `validate_test_cases.py`, `export_test_cases.py`, unit tests và bảng quyền sẵn sàng cho mentor duyệt.
 - [x] `S03` — Hoàn thiện đánh giá baseline vs có skill, test trigger, test từ chối an toàn và review script.
-- [ ] `S07` *(Checkpoint)* — Có owner, semver, `CHANGELOG.md` và PR `v1.1.0` kèm kết quả eval sẵn sàng cho mentor duyệt.
-- [ ] Cập nhật trạng thái hoàn thành trong [roadmap.md](./roadmap.md) và [plan.md](./plan.md) sau khi xong.
+- [x] `S07` *(Checkpoint)* — Có owner, semver, `CHANGELOG.md` và PR `v1.1.0` kèm kết quả eval sẵn sàng cho mentor duyệt.
+- [x] Cập nhật trạng thái hoàn thành trong [roadmap.md](./roadmap.md) và [plan.md](./plan.md) sau khi xong.

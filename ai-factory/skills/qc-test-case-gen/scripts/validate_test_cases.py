@@ -274,12 +274,22 @@ def validate_schema(cases_data: Any) -> list[dict[str, str]]:
             )
 
     test_cases = cases_data.get("test_cases")
+    blocked_stories = cases_data.get("blocked_stories")
+    has_blocked = isinstance(blocked_stories, list) and len(blocked_stories) > 0
     if "test_cases" in cases_data:
-        if not isinstance(test_cases, list) or len(test_cases) == 0:
+        if not isinstance(test_cases, list):
             errors.append(
                 make_error(
                     "schema",
-                    "Field 'test_cases' must be a non-empty array.",
+                    "Field 'test_cases' must be an array.",
+                    field="test_cases",
+                )
+            )
+        elif len(test_cases) == 0 and not has_blocked:
+            errors.append(
+                make_error(
+                    "schema",
+                    "Field 'test_cases' must be a non-empty array unless 'blocked_stories' is non-empty.",
                     field="test_cases",
                 )
             )
@@ -289,6 +299,62 @@ def validate_schema(cases_data: Any) -> list[dict[str, str]]:
 
     errors.extend(_validate_optional_sections(cases_data))
     return errors
+
+
+def _extract_all_story_ids(stories_data: Any) -> set[str]:
+    if not isinstance(stories_data, dict) or not isinstance(stories_data.get("stories"), list):
+        return set()
+    return {
+        story["story_id"]
+        for story in stories_data["stories"]
+        if isinstance(story, dict) and _is_non_empty_str(story.get("story_id"))
+    }
+
+
+def _validate_blocked_stories_traceability(
+    cases_data: dict[str, Any],
+    all_story_ids: set[str],
+) -> tuple[set[str], list[dict[str, str]]]:
+    blocked = cases_data.get("blocked_stories")
+    if not isinstance(blocked, list):
+        return set(), []
+
+    errors: list[dict[str, str]] = []
+    blocked_ids: set[str] = set()
+    for idx, entry in enumerate(blocked):
+        if not isinstance(entry, dict) or not _is_non_empty_str(entry.get("story_id")):
+            continue
+        story_id = entry["story_id"]
+        if story_id not in all_story_ids:
+            errors.append(
+                make_error(
+                    "traceability",
+                    f"blocked_stories[{idx}].story_id '{story_id}' does not match any story in input stories.",
+                    field=f"blocked_stories[{idx}].story_id",
+                    story_id=story_id,
+                )
+            )
+            continue
+        blocked_ids.add(story_id)
+
+    test_cases = cases_data.get("test_cases")
+    if isinstance(test_cases, list):
+        for idx, item in enumerate(test_cases):
+            if not isinstance(item, dict):
+                continue
+            story_id = item.get("story_id")
+            if isinstance(story_id, str) and story_id in blocked_ids:
+                tc_id = item.get("tc_id") if isinstance(item.get("tc_id"), str) else None
+                errors.append(
+                    make_error(
+                        "traceability",
+                        f"story_id '{story_id}' cannot appear in both 'test_cases' and 'blocked_stories'.",
+                        field=f"test_cases[{idx}].story_id",
+                        tc_id=tc_id,
+                        story_id=story_id,
+                    )
+                )
+    return blocked_ids, errors
 
 
 def extract_story_index(
@@ -453,10 +519,21 @@ def validate_suite(
         if stories_data is None:
             errors.extend(_validate_unique_ids(cases_data["test_cases"]))
         else:
+            all_story_ids = _extract_all_story_ids(stories_data)
             valid_story_acs, story_errors = extract_story_index(stories_data)
             errors.extend(story_errors)
-            coverage_errors, coverage_summary = validate_coverage(cases_data, valid_story_acs)
+            blocked_ids, blocked_errors = _validate_blocked_stories_traceability(
+                cases_data, all_story_ids
+            )
+            errors.extend(blocked_errors)
+            effective_story_acs = {
+                sid: acs for sid, acs in valid_story_acs.items() if sid not in blocked_ids
+            }
+            coverage_errors, coverage_summary = validate_coverage(
+                cases_data, effective_story_acs
+            )
             errors.extend(coverage_errors)
+            coverage_summary["blocked_stories"] = len(blocked_ids)
             summary.update(coverage_summary)
 
     return {"valid": len(errors) == 0, "summary": summary, "errors": errors}
