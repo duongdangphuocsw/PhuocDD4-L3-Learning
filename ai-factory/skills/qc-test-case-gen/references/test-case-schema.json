@@ -6,6 +6,19 @@
   "type": "object",
   "required": ["project", "source_stories", "test_cases"],
   "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "test_cases": { "minItems": 1 }
+      }
+    },
+    {
+      "required": ["blocked_stories"],
+      "properties": {
+        "blocked_stories": { "minItems": 1 }
+      }
+    }
+  ],
   "properties": {
     "project": {
       "type": "string",
@@ -17,7 +30,7 @@
     },
     "test_cases": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "items": {
         "type": "object",
         "required": [

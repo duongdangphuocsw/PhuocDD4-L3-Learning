@@ -16,9 +16,10 @@ description: >-
 
 Digital worker skill for QC/QA Engineers in the AI Factory MVP pipeline (`User Stories + AC -> Traceable Test Cases`).
 
-## Reference Schema
+## Reference Schema & Lifecycle
 
-Load and follow [references/test-case-schema.json](./references/test-case-schema.json) for all structured JSON output. Do not invent undocumented fields.
+- Load and follow [references/test-case-schema.json](./references/test-case-schema.json) for all structured JSON output. Do not invent undocumented fields.
+- Ownership, semantic version, and deprecation policy are tracked in [metadata.yaml](./metadata.yaml) and [CHANGELOG.md](./CHANGELOG.md).
 
 ## Workflow
 
@@ -32,10 +33,10 @@ Execute these 4 steps in order. Do not skip gates or self-verification.
    - At least one testable Acceptance Criterion (`ac_id` + concrete `Given/When/Then` or verifiable rule).
 3. **Decision Point — Completeness Gate:**
    - **If all stories are complete:** Proceed to Step 2.
-   - **If any story has missing, empty, or untestable AC** (e.g., vague wording with no observable outcome or missing required constraints):
+   - **If any story has missing, empty, or untestable AC** (e.g., subjective wording like `"fast enough"`, `"work well"`, or `"user-friendly"` with no measurable threshold, observable outcome, or required constraint):
      - **Do NOT invent requirements or fabricate test cases** for that story.
-     - Record it in `blocked_stories` with `story_id` and exact `reason` (listing what AC is missing).
-     - If **no** valid stories remain, **STOP** immediately and return the Missing AC Report so the BA/user can clarify.
+     - Record it in `blocked_stories` with `story_id` and exact `reason` (listing what measurable AC is missing).
+     - If **no** valid stories remain, emit JSON with `"test_cases": []` and the populated `"blocked_stories"` array, validate it with `validate_test_cases.py` (Step 4), and **STOP** to return the Missing AC Report so the BA/user can clarify.
      - If valid stories remain, continue Step 2 only for valid stories and report `blocked_stories` alongside the output.
 
 ### Step 2 — Coverage Matrix Draft
@@ -74,9 +75,9 @@ python3 ai-factory/skills/qc-test-case-gen/scripts/validate_test_cases.py \
 ```
 
 The script enforces:
-- **(a) Schema validity:** Valid JSON, required fields present, enums (`type`, `priority`) and ID patterns valid, `preconditions`/`steps` non-empty, no extra undeclared fields.
-- **(b) 100% AC traceability:** Every valid input `ac_id` appears in at least one `ac_ref`, and every `story_id` / `ac_ref` matches an actual input story/AC.
-- **(c) Type coverage:** Every valid story includes at least 1 `positive`, 1 `negative`, and 1 `boundary` test case.
+- **(a) Schema validity:** Valid JSON, required fields present, enums (`type`, `priority`) and ID patterns valid, `preconditions`/`steps` non-empty, no extra undeclared fields, and non-empty `test_cases` unless `blocked_stories` is non-empty.
+- **(b) 100% AC traceability:** Every valid (non-blocked) input `ac_id` appears in at least one `ac_ref`, every `story_id` / `ac_ref` and `blocked_stories[*].story_id` matches an actual input story/AC, and no story appears in both `test_cases` and `blocked_stories`.
+- **(c) Type coverage:** Every valid (non-blocked) story includes at least 1 `positive`, 1 `negative`, and 1 `boundary` test case.
 - **(d) Unique IDs:** All `tc_id` values are unique.
 
 **Decision Point — Loop Control:**
@@ -101,5 +102,5 @@ python3 ai-factory/skills/qc-test-case-gen/scripts/export_test_cases.py \
   --out-dir ai-factory/exports/<subdir>
 ```
 
-The script validates the file before writing, rejects unsupported formats, blocks paths outside `ai-factory/exports/`, and refuses to overwrite existing files unless `--overwrite` is explicitly passed.
+The script validates the file before writing, rejects unsupported formats, blocks paths outside `ai-factory/exports/`, neutralizes spreadsheet formula injection in CSV cells, and refuses to overwrite existing files unless `--overwrite` is explicitly passed.
 

@@ -1,0 +1,28 @@
+{
+  "valid": true,
+  "summary": {
+    "total_test_cases": 15,
+    "valid_stories": 3,
+    "total_acs": 9,
+    "covered_acs": 9,
+    "types_by_story": {
+      "US-001": [
+        "boundary",
+        "negative",
+        "positive"
+      ],
+      "US-002": [
+        "boundary",
+        "negative",
+        "positive"
+      ],
+      "US-003": [
+        "boundary",
+        "negative",
+        "positive"
+      ]
+    },
+    "blocked_stories": 0
+  },
+  "errors": []
+}

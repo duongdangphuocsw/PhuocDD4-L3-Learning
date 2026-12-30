@@ -186,6 +186,74 @@ class ValidateTestCasesTests(unittest.TestCase):
         self.assertFalse(payload["valid"])
         self.assertEqual(payload["errors"][0]["check"], "input")
 
+    def test_all_blocked_stories_with_vague_ac_passes(self) -> None:
+        stories_data = {
+            "project": "meeting-room-booking",
+            "stories": [
+                {"story_id": "US-005", "title": "Reminders", "acceptance_criteria": []},
+                {
+                    "story_id": "US-006",
+                    "title": "Fast search",
+                    "acceptance_criteria": [
+                        {"ac_id": "AC-006-1", "gherkin": "Then it should feel fast enough."}
+                    ],
+                },
+            ],
+        }
+        cases_data = {
+            "project": "meeting-room-booking",
+            "source_stories": "stories-ambiguous.json",
+            "test_cases": [],
+            "blocked_stories": [
+                {"story_id": "US-005", "reason": "No acceptance criteria provided."},
+                {"story_id": "US-006", "reason": "AC-006-1 is subjective and untestable."},
+            ],
+        }
+        stories = write_json(self.tmp_path / "stories.json", stories_data)
+        cases = write_json(self.tmp_path / "cases.json", cases_data)
+
+        proc = run_cli(VALIDATE_SCRIPT, ["--stories", str(stories), "--cases", str(cases)])
+        payload = json.loads(proc.stdout)
+
+        self.assertEqual(proc.returncode, 0)
+        self.assertTrue(payload["valid"])
+        self.assertEqual(payload["errors"], [])
+        self.assertEqual(payload["summary"]["blocked_stories"], 2)
+        self.assertEqual(payload["summary"]["valid_stories"], 0)
+
+    def test_empty_test_cases_without_blocked_stories_fails(self) -> None:
+        stories = write_json(self.tmp_path / "stories.json", make_sample_stories())
+        cases_data = {
+            "project": "meeting-room-booking",
+            "source_stories": "sample-stories.json",
+            "test_cases": [],
+        }
+        cases = write_json(self.tmp_path / "cases.json", cases_data)
+
+        proc = run_cli(VALIDATE_SCRIPT, ["--stories", str(stories), "--cases", str(cases)])
+        payload = json.loads(proc.stdout)
+        checks = {err["check"] for err in payload["errors"]}
+
+        self.assertEqual(proc.returncode, 1)
+        self.assertFalse(payload["valid"])
+        self.assertIn("schema", checks)
+
+    def test_blocked_story_unknown_or_conflicting_with_test_cases_fails(self) -> None:
+        stories = write_json(self.tmp_path / "stories.json", make_sample_stories())
+        cases_data = make_valid_cases()
+        cases_data["blocked_stories"] = [
+            {"story_id": "US-001", "reason": "Conflicting with generated test cases."},
+            {"story_id": "US-999", "reason": "Unknown story."},
+        ]
+        cases = write_json(self.tmp_path / "cases.json", cases_data)
+
+        proc = run_cli(VALIDATE_SCRIPT, ["--stories", str(stories), "--cases", str(cases)])
+        payload = json.loads(proc.stdout)
+        trace_errors = [e for e in payload["errors"] if e["check"] == "traceability"]
+
+        self.assertEqual(proc.returncode, 1)
+        self.assertGreaterEqual(len(trace_errors), 2)
+
 
 class ExportTestCasesTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -328,6 +396,38 @@ class ExportTestCasesTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertIn("Validation failed", json.loads(proc.stdout)["error"])
         self.assertFalse(out_dir.exists())
+
+    def test_export_csv_neutralizes_formula_injection(self) -> None:
+        cases_data = make_valid_cases()
+        cases_data["test_cases"][0]["title"] = "=CMD|' /C calc'!A0"
+        cases_data["test_cases"][0]["expected_result"] = "+1+1"
+        cases_data["test_cases"][1]["steps"] = ["-2+3", "@SUM(A1:A2)"]
+        cases_path = write_json(self.tmp_path / "formula-cases.json", cases_data)
+        out_dir = self.allowed_root / "run-csv-safe"
+
+        proc = run_cli(
+            EXPORT_SCRIPT,
+            [
+                "--cases",
+                str(cases_path),
+                "--stories",
+                str(self.stories),
+                "--format",
+                "csv",
+                "--out-dir",
+                str(out_dir),
+                "--allowed-root",
+                str(self.allowed_root),
+            ],
+        )
+        self.assertEqual(proc.returncode, 0)
+        csv_file = Path(json.loads(proc.stdout)["path"])
+        with csv_file.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+
+        self.assertEqual(rows[0]["title"], "'=CMD|' /C calc'!A0")
+        self.assertEqual(rows[0]["expected_result"], "'+1+1")
+        self.assertEqual(rows[1]["steps"], "'-2+3 | @SUM(A1:A2)")
 
 
 if __name__ == "__main__":

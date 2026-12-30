@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "summary": {
+    "total_test_cases": 0,
+    "valid_stories": 0,
+    "total_acs": 0,
+    "covered_acs": 0,
+    "types_by_story": {},
+    "blocked_stories": 2
+  },
+  "errors": []
+}
