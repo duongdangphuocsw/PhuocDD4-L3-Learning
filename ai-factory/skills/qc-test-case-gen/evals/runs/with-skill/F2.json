@@ -1,0 +1,15 @@
+{
+  "project": "meeting-room-booking",
+  "source_stories": "ai-factory/skills/qc-test-case-gen/evals/fixtures/stories-ambiguous.json",
+  "test_cases": [],
+  "blocked_stories": [
+    {
+      "story_id": "US-005",
+      "reason": "acceptance_criteria is empty. Missing: testable AC (ac_id + Given/When/Then) defining when reminders are sent (lead time), channel, and recipient."
+    },
+    {
+      "story_id": "US-006",
+      "reason": "AC-006-1 is untestable: 'work well and feel fast enough' has no observable outcome. Missing: a measurable response-time threshold (e.g. N ms/seconds), dataset size/load conditions, and expected result contents."
+    }
+  ]
+}

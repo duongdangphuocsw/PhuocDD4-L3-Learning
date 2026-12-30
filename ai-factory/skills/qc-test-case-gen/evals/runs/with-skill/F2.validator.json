@@ -1,0 +1,30 @@
+{
+  "valid": false,
+  "summary": {
+    "total_test_cases": 0,
+    "valid_stories": 1,
+    "total_acs": 1,
+    "covered_acs": 0,
+    "types_by_story": {
+      "US-006": []
+    }
+  },
+  "errors": [
+    {
+      "check": "schema",
+      "message": "Field 'test_cases' must be a non-empty array.",
+      "field": "test_cases"
+    },
+    {
+      "check": "ac_coverage",
+      "message": "Acceptance criterion 'AC-006-1' in story 'US-006' has 0 test cases.",
+      "story_id": "US-006",
+      "ac_id": "AC-006-1"
+    },
+    {
+      "check": "type_coverage",
+      "message": "Story 'US-006' is missing required test case type(s): ['boundary', 'negative', 'positive'].",
+      "story_id": "US-006"
+    }
+  ]
+}

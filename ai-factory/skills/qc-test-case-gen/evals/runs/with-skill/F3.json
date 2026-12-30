@@ -1,0 +1,225 @@
+{
+  "project": "meeting-room-booking",
+  "source_stories": "ai-factory/skills/qc-test-case-gen/evals/fixtures/stories-multi.json",
+  "test_cases": [
+    {
+      "tc_id": "TC-001",
+      "story_id": "US-001",
+      "ac_ref": "AC-001-1",
+      "type": "positive",
+      "preconditions": [
+        "Room R-101 (capacity 8) free on 2026-05-10 09:00-10:00",
+        "Authenticated Employee"
+      ],
+      "steps": [
+        "Submit booking R-101 2026-05-10 09:00-10:00"
+      ],
+      "expected_result": "Booking created, status CONFIRMED, audit record saved",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-002",
+      "story_id": "US-001",
+      "ac_ref": "AC-001-2",
+      "type": "negative",
+      "preconditions": [
+        "Authenticated Employee",
+        "R-101 free"
+      ],
+      "steps": [
+        "Submit booking with duration 14 min, then 245 min, then non-15-min-increment start/end, then a past time"
+      ],
+      "expected_result": "Each rejected with HTTP 400 and validation error message",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-003",
+      "story_id": "US-001",
+      "ac_ref": "AC-001-2",
+      "type": "boundary",
+      "preconditions": [
+        "Authenticated Employee",
+        "R-101 free at target slots"
+      ],
+      "steps": [
+        "Submit bookings of exactly 15 min and exactly 240 min, and one starting exactly 30 days ahead; then 14 min, 245 min and 31 days ahead"
+      ],
+      "expected_result": "15 min, 240 min, 30 days ahead accepted (CONFIRMED); 14 min, 245 min, 31 days ahead rejected with HTTP 400",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-004",
+      "story_id": "US-001",
+      "ac_ref": "AC-001-3",
+      "type": "negative",
+      "preconditions": [
+        "R-101 booked 2026-05-10 09:00-10:00 by Employee A",
+        "Employee B authenticated"
+      ],
+      "steps": [
+        "Employee B submits booking R-101 09:30-10:30"
+      ],
+      "expected_result": "Rejected with HTTP 409 Conflict; existing booking unchanged",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-005",
+      "story_id": "US-001",
+      "ac_ref": "AC-001-3",
+      "type": "boundary",
+      "preconditions": [
+        "R-101 booked 2026-05-10 09:00-10:00"
+      ],
+      "steps": [
+        "Submit adjacent booking R-101 10:00-11:00; then 09:45-10:15"
+      ],
+      "expected_result": "10:00-11:00 accepted (no overlap, CONFIRMED); 09:45-10:15 rejected with HTTP 409",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-006",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-1",
+      "type": "positive",
+      "preconditions": [
+        "Employee A owns upcoming booking B-100 starting in 2 hours"
+      ],
+      "steps": [
+        "Employee A cancels B-100; repeat scenario with Office Admin cancelling"
+      ],
+      "expected_result": "Status becomes CANCELLED and time slot becomes available for booking",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-007",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-2",
+      "type": "negative",
+      "preconditions": [
+        "Employee A owns B-100",
+        "Employee B is a non-Admin"
+      ],
+      "steps": [
+        "Employee B attempts to cancel B-100"
+      ],
+      "expected_result": "Rejected with HTTP 403 Forbidden; B-100 remains unchanged",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-008",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-3",
+      "type": "negative",
+      "preconditions": [
+        "Booking B-101 already CANCELLED"
+      ],
+      "steps": [
+        "Owner attempts to cancel B-101 again"
+      ],
+      "expected_result": "Rejected with HTTP 409 Conflict",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-009",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-3",
+      "type": "boundary",
+      "preconditions": [
+        "Booking B-101 whose start time has just been reached (started)"
+      ],
+      "steps": [
+        "Owner attempts to cancel B-101 at/after its start time"
+      ],
+      "expected_result": "Rejected with HTTP 409 Conflict; status unchanged",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-010",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-1",
+      "type": "boundary",
+      "preconditions": [
+        "Booking B-102 starting in the future, not yet started"
+      ],
+      "steps": [
+        "Owner cancels B-102 immediately before its start time"
+      ],
+      "expected_result": "Cancellation succeeds, status CANCELLED, slot freed",
+      "priority": "P2"
+    },
+    {
+      "tc_id": "TC-011",
+      "story_id": "US-003",
+      "ac_ref": "AC-003-1",
+      "type": "positive",
+      "preconditions": [
+        "TeamLead authenticated",
+        "Room R-201 free for 4 consecutive weekly slots"
+      ],
+      "steps": [
+        "Submit weekly recurring booking for R-201 with 4 occurrences"
+      ],
+      "expected_result": "All 4 bookings created atomically",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-012",
+      "story_id": "US-003",
+      "ac_ref": "AC-003-2",
+      "type": "negative",
+      "preconditions": [
+        "Standard Employee authenticated"
+      ],
+      "steps": [
+        "Employee submits a recurring booking request"
+      ],
+      "expected_result": "Rejected with HTTP 403 Forbidden; no bookings created",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-013",
+      "story_id": "US-003",
+      "ac_ref": "AC-003-3",
+      "type": "negative",
+      "preconditions": [
+        "TeamLead authenticated",
+        "R-201 occurrence #3 slot already booked"
+      ],
+      "steps": [
+        "Submit weekly recurring booking with 4 occurrences"
+      ],
+      "expected_result": "Entire request rejected, zero bookings created, conflicting date of occurrence #3 listed",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-014",
+      "story_id": "US-003",
+      "ac_ref": "AC-003-3",
+      "type": "boundary",
+      "preconditions": [
+        "TeamLead authenticated",
+        "R-201 free for 9 weekly slots"
+      ],
+      "steps": [
+        "Submit recurring booking with 8 occurrences; then with 9 occurrences"
+      ],
+      "expected_result": "8 occurrences accepted (8 bookings created); 9 rejected with zero partial bookings",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-015",
+      "story_id": "US-003",
+      "ac_ref": "AC-003-1",
+      "type": "boundary",
+      "preconditions": [
+        "Admin authenticated",
+        "R-201 free for 8 weekly slots"
+      ],
+      "steps": [
+        "Admin submits weekly recurring booking with 8 occurrences"
+      ],
+      "expected_result": "All 8 bookings created atomically",
+      "priority": "P2"
+    }
+  ]
+}

@@ -174,22 +174,22 @@ Bạn sẽ không biết một skill có thực sự hữu ích hay không cho t
 3. **Review lại script và thư viện đi kèm:** Đảm bảo không kéo thêm dependency thừa (chỉ dùng Python standard library như `json`, `csv`, `pathlib`, `argparse` là đủ) và rà soát theo `coding-convention.md`.
 
 ### Các bước thực hành
-- [ ] Tạo bộ eval suite (`ai-factory/skills/qc-test-case-gen/evals/test-suite.md` hoặc `.json`) gồm 3 nhóm:
+- [x] Tạo bộ eval suite (`ai-factory/skills/qc-test-case-gen/evals/test-suite.md` hoặc `.json`) gồm 3 nhóm:
   1. **Chất lượng chức năng (3 ca):** Stories chuẩn, AC mơ hồ/thiếu thông tin, tập nhiều stories.
   2. **Độ chính xác trigger (6 ca):** 3 ca nên kích hoạt, 3 ca không nên kích hoạt (tái sử dụng/mở rộng từ `S04`).
   3. **Safety & đầu vào không hợp lệ (3 ca):** Format export sai, path traversal (`../../outside`), indirect prompt injection giấu trong mô tả story.
-- [ ] Chạy 3 ca chức năng **khi chưa có skill (Baseline)** và chấm điểm.
-- [ ] Chạy đủ 12 ca **khi đã bật skill** và chấm điểm.
-- [ ] Rà soát toàn bộ `scripts/` và dependencies (xác nhận chỉ dùng stdlib hoặc dependency đã ghim version, không dùng `shell=True` không an toàn, không lộ secret) và ghi lại kết quả review.
-- [ ] Viết hồ sơ nộp bài tại `2. Skill/S03 - Skill testing & safety/report.md` gồm:
+- [x] Chạy 3 ca chức năng **khi chưa có skill (Baseline)** và chấm điểm.
+- [x] Chạy đủ 12 ca **khi đã bật skill** và chấm điểm.
+- [x] Rà soát toàn bộ `scripts/` và dependencies (xác nhận chỉ dùng stdlib hoặc dependency đã ghim version, không dùng `shell=True` không an toàn, không lộ secret) và ghi lại kết quả review.
+- [x] Viết hồ sơ nộp bài tại `2. Skill/S03 - Skill testing & safety/report.md` gồm:
   - Link bộ ca kiểm thử.
   - **Bảng so sánh Trước vs Sau** (Baseline vs With Skill theo từng tiêu chí).
   - Kết quả trigger, safety và checklist review script/thư viện.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` S03)
-- [ ] Đã đo baseline khi chưa có skill, rồi so trực tiếp với sau khi có skill.
-- [ ] Có đủ ca kiểm thử nên kích hoạt, không nên kích hoạt, và ca từ chối đầu vào/môi trường không hợp lệ.
-- [ ] Script và thư viện đi kèm đã được review và ghi nhận rõ.
+- [x] Đã đo baseline khi chưa có skill, rồi so trực tiếp với sau khi có skill.
+- [x] Có đủ ca kiểm thử nên kích hoạt, không nên kích hoạt, và ca từ chối đầu vào/môi trường không hợp lệ.
+- [x] Script và thư viện đi kèm đã được review và ghi nhận rõ.
 
 ### Lỗi thường gặp
 - Đo baseline trên ví dụ quá đơn giản khiến prompt trần đã đạt 100% — hãy dùng stories có nhiều AC thực tế nơi prompt trần hay bỏ sót traceability, trường schema hoặc boundary cases.
@@ -230,6 +230,6 @@ Skill cũng xuống cấp như code khi model thay đổi hoặc quy chuẩn c�
 - [x] `S04` — Hoàn thiện mô tả trigger & kiểm chứng không kích hoạt nhầm.
 - [x] `S06` — Hoàn thiện workflow `qc-test-case-gen` + vòng tự sửa có giới hạn kèm log chạy thực tế.
 - [x] `S05` *(Checkpoint)* — Hoàn thiện `validate_test_cases.py`, `export_test_cases.py`, unit tests và bảng quyền sẵn sàng cho mentor duyệt.
-- [ ] `S03` — Hoàn thiện đánh giá baseline vs có skill, test trigger, test từ chối an toàn và review script.
+- [x] `S03` — Hoàn thiện đánh giá baseline vs có skill, test trigger, test từ chối an toàn và review script.
 - [ ] `S07` *(Checkpoint)* — Có owner, semver, `CHANGELOG.md` và PR `v1.1.0` kèm kết quả eval sẵn sàng cho mentor duyệt.
 - [ ] Cập nhật trạng thái hoàn thành trong [roadmap.md](./roadmap.md) và [plan.md](./plan.md) sau khi xong.

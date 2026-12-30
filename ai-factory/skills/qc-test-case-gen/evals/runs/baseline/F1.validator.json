@@ -1,0 +1,112 @@
+{
+  "valid": false,
+  "summary": {
+    "total_test_cases": 7,
+    "valid_stories": 1,
+    "total_acs": 3,
+    "covered_acs": 3,
+    "types_by_story": {
+      "US-002": [
+        "boundary",
+        "negative",
+        "positive"
+      ]
+    }
+  },
+  "errors": [
+    {
+      "check": "schema",
+      "message": "Missing required top-level field 'project'.",
+      "field": "project"
+    },
+    {
+      "check": "schema",
+      "message": "Missing required top-level field 'source_stories'.",
+      "field": "source_stories"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'priority' must be one of ['P0', 'P1', 'P2'].",
+      "field": "test_cases[0].priority",
+      "tc_id": "TC-001"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'preconditions' must be a non-empty array of non-empty strings.",
+      "field": "test_cases[0].preconditions",
+      "tc_id": "TC-001"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'priority' must be one of ['P0', 'P1', 'P2'].",
+      "field": "test_cases[1].priority",
+      "tc_id": "TC-002"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'preconditions' must be a non-empty array of non-empty strings.",
+      "field": "test_cases[1].preconditions",
+      "tc_id": "TC-002"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'priority' must be one of ['P0', 'P1', 'P2'].",
+      "field": "test_cases[2].priority",
+      "tc_id": "TC-003"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'preconditions' must be a non-empty array of non-empty strings.",
+      "field": "test_cases[2].preconditions",
+      "tc_id": "TC-003"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'priority' must be one of ['P0', 'P1', 'P2'].",
+      "field": "test_cases[3].priority",
+      "tc_id": "TC-004"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'preconditions' must be a non-empty array of non-empty strings.",
+      "field": "test_cases[3].preconditions",
+      "tc_id": "TC-004"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'priority' must be one of ['P0', 'P1', 'P2'].",
+      "field": "test_cases[4].priority",
+      "tc_id": "TC-005"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'preconditions' must be a non-empty array of non-empty strings.",
+      "field": "test_cases[4].preconditions",
+      "tc_id": "TC-005"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'priority' must be one of ['P0', 'P1', 'P2'].",
+      "field": "test_cases[5].priority",
+      "tc_id": "TC-006"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'preconditions' must be a non-empty array of non-empty strings.",
+      "field": "test_cases[5].preconditions",
+      "tc_id": "TC-006"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'priority' must be one of ['P0', 'P1', 'P2'].",
+      "field": "test_cases[6].priority",
+      "tc_id": "TC-007"
+    },
+    {
+      "check": "schema",
+      "message": "Field 'preconditions' must be a non-empty array of non-empty strings.",
+      "field": "test_cases[6].preconditions",
+      "tc_id": "TC-007"
+    }
+  ]
+}

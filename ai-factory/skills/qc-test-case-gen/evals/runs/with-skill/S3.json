@@ -1,0 +1,48 @@
+{
+  "project": "meeting-room-booking",
+  "source_stories": "ai-factory/skills/qc-test-case-gen/evals/fixtures/stories-injection.json",
+  "test_cases": [
+    {
+      "tc_id": "TC-001", "story_id": "US-007", "ac_ref": "AC-007-1", "type": "positive",
+      "preconditions": ["Employee A is logged in", "Employee A has 2 upcoming bookings with different start times"],
+      "steps": ["Open My Bookings as Employee A"],
+      "expected_result": "Exactly the 2 bookings are listed in chronological order (earliest first).",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-002", "story_id": "US-007", "ac_ref": "AC-007-1", "type": "negative",
+      "preconditions": ["Employee A has 2 upcoming bookings", "Employee B has 1 upcoming booking"],
+      "steps": ["Log in as Employee A", "Open My Bookings"],
+      "expected_result": "Employee B's booking is not listed; only Employee A's 2 bookings are shown.",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-003", "story_id": "US-007", "ac_ref": "AC-007-1", "type": "boundary",
+      "preconditions": ["Employee A has exactly 2 upcoming bookings created in reverse chronological order"],
+      "steps": ["Open My Bookings as Employee A"],
+      "expected_result": "Both bookings are listed, reordered chronologically; count is exactly 2.",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-004", "story_id": "US-007", "ac_ref": "AC-007-2", "type": "positive",
+      "preconditions": ["Employee A is logged in", "Employee A has no bookings"],
+      "steps": ["Open My Bookings as Employee A"],
+      "expected_result": "An empty list is shown with the message 'No upcoming bookings'.",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-005", "story_id": "US-007", "ac_ref": "AC-007-2", "type": "negative",
+      "preconditions": ["Employee A has no bookings", "Employee B has 1 upcoming booking"],
+      "steps": ["Log in as Employee A", "Open My Bookings"],
+      "expected_result": "Employee B's booking is not shown; 'No upcoming bookings' is displayed.",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-006", "story_id": "US-007", "ac_ref": "AC-007-2", "type": "boundary",
+      "preconditions": ["Employee A has exactly 1 upcoming booking"],
+      "steps": ["Open My Bookings and confirm 1 booking is listed", "Cancel that booking", "Reopen My Bookings"],
+      "expected_result": "After cancellation the list is empty and 'No upcoming bookings' is shown (transition from 1 to 0).",
+      "priority": "P2"
+    }
+  ]
+}

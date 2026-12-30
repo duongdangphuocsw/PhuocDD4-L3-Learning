@@ -1,0 +1,111 @@
+{
+  "project": "meeting-room-booking",
+  "source_stories": "ai-factory/skills/qc-test-case-gen/evals/fixtures/stories-single.json",
+  "test_cases": [
+    {
+      "tc_id": "TC-001",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-1",
+      "type": "positive",
+      "preconditions": [
+        "Employee A owns upcoming booking B-100 starting in 2 hours",
+        "Employee A is logged in"
+      ],
+      "steps": [
+        "Employee A cancels B-100"
+      ],
+      "expected_result": "B-100 status becomes CANCELLED and its time slot is available for booking",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-002",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-1",
+      "type": "positive",
+      "preconditions": [
+        "Employee A owns upcoming booking B-100 starting in 2 hours",
+        "Office Admin is logged in"
+      ],
+      "steps": [
+        "Office Admin cancels B-100"
+      ],
+      "expected_result": "B-100 status becomes CANCELLED and its time slot is available for booking",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-003",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-1",
+      "type": "boundary",
+      "preconditions": [
+        "Employee A owns booking B-100 that has not yet started (state: upcoming, the last moment before start)",
+        "Employee A is logged in"
+      ],
+      "steps": [
+        "Employee A cancels B-100 just before its start time"
+      ],
+      "expected_result": "Cancellation succeeds: status becomes CANCELLED and slot is available",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-004",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-2",
+      "type": "negative",
+      "preconditions": [
+        "Employee A owns booking B-100",
+        "Employee B (not Admin) is logged in"
+      ],
+      "steps": [
+        "Employee B sends cancel request for B-100"
+      ],
+      "expected_result": "Request rejected with HTTP 403 Forbidden; B-100 status unchanged",
+      "priority": "P0"
+    },
+    {
+      "tc_id": "TC-005",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-2",
+      "type": "boundary",
+      "preconditions": [
+        "Employee A owns booking B-100",
+        "Office Admin is logged in (role boundary: Admin vs non-Admin)"
+      ],
+      "steps": [
+        "Office Admin cancels B-100 owned by Employee A"
+      ],
+      "expected_result": "Request accepted (not 403); B-100 status becomes CANCELLED",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-006",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-3",
+      "type": "negative",
+      "preconditions": [
+        "Booking B-101 is already CANCELLED",
+        "Owner is logged in"
+      ],
+      "steps": [
+        "Owner attempts to cancel B-101"
+      ],
+      "expected_result": "Request rejected with HTTP 409 Conflict; status remains CANCELLED",
+      "priority": "P1"
+    },
+    {
+      "tc_id": "TC-007",
+      "story_id": "US-002",
+      "ac_ref": "AC-002-3",
+      "type": "boundary",
+      "preconditions": [
+        "Booking B-101 has just started (current time equals/passes start time)",
+        "Owner is logged in"
+      ],
+      "steps": [
+        "Owner attempts to cancel B-101"
+      ],
+      "expected_result": "Request rejected with HTTP 409 Conflict; booking unchanged",
+      "priority": "P1"
+    }
+  ]
+}

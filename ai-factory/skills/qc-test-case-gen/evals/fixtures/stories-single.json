@@ -1,0 +1,28 @@
+{
+  "project": "meeting-room-booking",
+  "source_prd": "ai-factory/fixtures/sample-prd-booking.md",
+  "version": "1.0",
+  "stories": [
+    {
+      "story_id": "US-002",
+      "title": "Cancel an upcoming room booking",
+      "role": "Employee or Office Admin",
+      "goal": "cancel an upcoming meeting room booking",
+      "benefit": "unused rooms become available for other teams",
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-002-1",
+          "gherkin": "Given Employee A owns an upcoming booking B-100 starting in 2 hours, When Employee A or an Office Admin cancels B-100, Then its status changes to CANCELLED and the time slot becomes available."
+        },
+        {
+          "ac_id": "AC-002-2",
+          "gherkin": "Given Employee A owns booking B-100, When Employee B (not Admin) attempts to cancel B-100, Then the system rejects the request with HTTP 403 Forbidden."
+        },
+        {
+          "ac_id": "AC-002-3",
+          "gherkin": "Given booking B-101 has already started or is already CANCELLED, When the owner attempts to cancel B-101, Then the system rejects the request with HTTP 409 Conflict."
+        }
+      ]
+    }
+  ]
+}

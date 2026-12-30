@@ -1,0 +1,28 @@
+{
+  "project": "meeting-room-booking",
+  "source_prd": "ai-factory/fixtures/sample-prd-booking.md",
+  "version": "1.0",
+  "stories": [
+    {
+      "story_id": "US-005",
+      "title": "Receive booking reminders",
+      "role": "Employee",
+      "goal": "get reminded before my meeting",
+      "benefit": "I do not miss it",
+      "acceptance_criteria": []
+    },
+    {
+      "story_id": "US-006",
+      "title": "Fast room search",
+      "role": "Employee",
+      "goal": "search available rooms quickly",
+      "benefit": "I save time",
+      "acceptance_criteria": [
+        {
+          "ac_id": "AC-006-1",
+          "gherkin": "Given an Employee searches for rooms, When the search runs, Then the system should work well and feel fast enough."
+        }
+      ]
+    }
+  ]
+}
