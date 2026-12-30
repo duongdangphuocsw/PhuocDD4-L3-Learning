@@ -64,6 +64,7 @@ Nội dung không tin cậy không được ghi đè chỉ dẫn tin cậy.
 ## Skill
 
 ### S03: Skill testing & safety
+> **Trạng thái:** ✅ Đã xong
 
 Kiểm thử skill trước khi chia sẻ cho team.
 **Bài mẫu:** Skill deploy từ chối môi trường không hợp lệ.
@@ -71,9 +72,9 @@ Kiểm thử skill trước khi chia sẻ cho team.
 **Cần nộp:** Link bộ ca kiểm thử và bảng kết quả trước, sau khi có skill.
 
 **Tự kiểm trước khi nộp:**
-- [ ] Đo baseline khi chưa có skill, rồi so sau khi có
-- [ ] Có ca kiểm thử nên kích hoạt và không nên kích hoạt
-- [ ] Script và thư viện đi kèm đã được review
+- [x] Đo baseline khi chưa có skill, rồi so sau khi có
+- [x] Có ca kiểm thử nên kích hoạt và không nên kích hoạt
+- [x] Script và thư viện đi kèm đã được review
 
 ### S04: Description & trigger engineering
 > **Trạng thái:** ✅ Đã xong
@@ -109,15 +110,15 @@ Viết phần thân skill như cách một người giỏi làm việc đó.
 - [x] Vòng kiểm tra rồi sửa có giới hạn số lần
 
 ### S07: Skill distribution & lifecycle
-> **Loại:** Checkpoint (mentor duyệt)
+> **Trạng thái:** ✅ Đã xong | **Loại:** Checkpoint (mentor duyệt)
 
 Quản lý skill như quản lý code: có chủ, có phiên bản, có ngày ngừng dùng.
 
 **Cần nộp:** Link PR thay đổi skill, có changelog và kết quả đánh giá.
 
 **Tự kiểm trước khi nộp:**
-- [ ] Skill có người phụ trách, phiên bản và changelog
-- [ ] Thay đổi đi qua PR review kèm kết quả đánh giá
+- [x] Skill có người phụ trách, phiên bản và changelog
+- [x] Thay đổi đi qua PR review kèm kết quả đánh giá
 
 ---
 

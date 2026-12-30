@@ -80,16 +80,16 @@ flowchart LR
 - [x] **S04 — Description & trigger engineering**
   - **Build:** Trigger descriptions for `ba-story-factory` (PRD → User Stories + Gherkin AC) and `qc-test-case-gen` (Stories → Test Cases), with explicit "when to use / when NOT to use" boundaries so they do not misfire on general SDLC theory questions.
   - **Deliverable (`2. Skill/S04...`):** `SKILL.md` frontmatter + trigger test log proving silence on irrelevant prompts.
-- [ ] **S06 — Skill instructions: workflows & feedback loops**
+- [x] **S06 — Skill instructions: workflows & feedback loops**
   - **Build:** Step-by-step `SKILL.md` workflow for `qc-test-case-gen` (parse AC → generate positive/negative/boundary cases → validate schema & traceability → bounded self-fix loop, max 3 iterations).
   - **Deliverable (`2. Skill/S06...`):** `SKILL.md` + execution log showing at least one self-correction loop hitting a decision point and converging within limit.
-- [ ] **S05 — Skill runtime: tools, scripts & permissions** *(Checkpoint — mentor review)*
+- [x] **S05 — Skill runtime: tools, scripts & permissions** *(Checkpoint — mentor review)*
   - **Build:** Deterministic Python scripts (`validate_artifact.py`, `export_test_cases.py`) invoked by the skill instead of letting the LLM improvise file writes/schema checks, plus an explicit permission table.
   - **Deliverable (`2. Skill/S05...`):** Link to skill + scripts + permission matrix (which tool/permission, why required, why destructive ops are locked in fixed scripts).
-- [ ] **S03 — Skill testing & safety**
+- [x] **S03 — Skill testing & safety**
   - **Build:** Evaluation suite for the skills: baseline (no skill) vs with-skill quality comparison, should-trigger vs should-not-trigger cases, and invalid-input/invalid-target rejection tests (e.g., rejecting unknown stage/environment).
   - **Deliverable (`2. Skill/S03...`):** Test suite + before/after comparison table + script/dependency review notes.
-- [ ] **S07 — Skill distribution & lifecycle** *(Checkpoint — mentor review)*
+- [x] **S07 — Skill distribution & lifecycle** *(Checkpoint — mentor review)*
   - **Build:** Skill registry metadata (owner, semver version, deprecation policy, `CHANGELOG.md`) and a version-bump PR updating a skill with attached eval results.
   - **Deliverable (`2. Skill/S07...`):** PR link with changelog + before/after eval table.
 
