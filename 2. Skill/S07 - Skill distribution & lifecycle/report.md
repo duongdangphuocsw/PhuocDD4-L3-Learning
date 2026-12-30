@@ -3,7 +3,7 @@
 Status: Done
 
 ## Submission
-- PR thay đổi skill (`feat/qc-skill-v1.1.0` -> `main`): [pr-v1.1.0.md](./pr-v1.1.0.md)
+- PR thay đổi skill (`feat/qc-skill-v1.1.0` -> `main`): [PR #1](https://github.com/duongdangphuocsw/PhuocDD4-L3-Learning/pull/1) ([mô tả & diff](./pr-v1.1.0.md))
 - Lifecycle metadata (`owner`, `version: 1.1.0`, `status`, `deprecation_policy`): [metadata.yaml](../../ai-factory/skills/qc-test-case-gen/metadata.yaml)
 - Changelog (`1.0.0` -> `1.1.0`): [CHANGELOG.md](../../ai-factory/skills/qc-test-case-gen/CHANGELOG.md)
 - Skill & scripts cập nhật: [SKILL.md](../../ai-factory/skills/qc-test-case-gen/SKILL.md), [validate_test_cases.py](../../ai-factory/skills/qc-test-case-gen/scripts/validate_test_cases.py), [export_test_cases.py](../../ai-factory/skills/qc-test-case-gen/scripts/export_test_cases.py)
