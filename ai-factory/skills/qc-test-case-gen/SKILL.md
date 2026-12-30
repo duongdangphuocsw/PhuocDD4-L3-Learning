@@ -65,20 +65,41 @@ Execute these 4 steps in order. Do not skip gates or self-verification.
 
 ### Step 4 — Verification & Bounded Self-Fix Loop (`MAX_ITERATIONS = 3`)
 
-Initialize `iteration = 1`. Run the verification checklist below on the generated JSON:
+Initialize `iteration = 1`. Do **not** eyeball schema or coverage checks manually—always run the deterministic script:
 
-- **(a) Schema validity:** Valid JSON, all required fields present, enums valid (`type`, `priority`), `preconditions` and `steps` non-empty, no extra undeclared fields.
+```bash
+python3 ai-factory/skills/qc-test-case-gen/scripts/validate_test_cases.py \
+  --stories <stories.json> \
+  --cases <cases.json>
+```
+
+The script enforces:
+- **(a) Schema validity:** Valid JSON, required fields present, enums (`type`, `priority`) and ID patterns valid, `preconditions`/`steps` non-empty, no extra undeclared fields.
 - **(b) 100% AC traceability:** Every valid input `ac_id` appears in at least one `ac_ref`, and every `story_id` / `ac_ref` matches an actual input story/AC.
 - **(c) Type coverage:** Every valid story includes at least 1 `positive`, 1 `negative`, and 1 `boundary` test case.
 - **(d) Unique IDs:** All `tc_id` values are unique.
 
 **Decision Point — Loop Control:**
-- **Pass (0 errors):** Stop the loop and return the final JSON plus a brief coverage summary.
-- **Fail & `iteration < 3`:**
-  1. Log the exact failing check(s) and affected `tc_id` / `story_id` / `ac_id`.
+- **Pass (`exit 0`):** Stop the loop and return the JSON plus the coverage summary from stdout.
+- **Fail (`exit 1`) & `iteration < 3`:**
+  1. Read the structured `errors` array from stdout (`check`, `field`, `tc_id`, `story_id`, `ac_id`, `message`).
   2. Patch **only** the failing items (do not rewrite already passing test cases).
-  3. Increment `iteration` (`iteration += 1`) and re-run Step 4.
-- **Fail & `iteration == 3` (Hard Stop):**
+  3. Increment `iteration` (`iteration += 1`) and re-run `validate_test_cases.py`.
+- **Fail (`exit 1`) & `iteration == 3` (Hard Stop):**
   1. Stop immediately — do not loop further.
-  2. Return the best available draft JSON with `unresolved_errors` listing every remaining failure and why it could not be resolved.
+  2. Return the best available draft JSON with `unresolved_errors` listing every remaining failure from the script output.
+
+### Exporting Output Files
+
+When the user asks to save test cases to disk (`json` or `csv`), do **not** write CSV files manually or use ad-hoc shell commands. Always use the guarded export script:
+
+```bash
+python3 ai-factory/skills/qc-test-case-gen/scripts/export_test_cases.py \
+  --cases <cases.json> \
+  --stories <stories.json> \
+  --format <json|csv> \
+  --out-dir ai-factory/exports/<subdir>
+```
+
+The script validates the file before writing, rejects unsupported formats, blocks paths outside `ai-factory/exports/`, and refuses to overwrite existing files unless `--overwrite` is explicitly passed.
 

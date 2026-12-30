@@ -31,8 +31,7 @@ All code and scripts written or reviewed in this repository must comply with [co
 @./coding-convention.md
 
 ## 4. Response Style
-
 - Avoid long paragraphs. Use short sentences with clear line breaks.
 - Use `-` and `+` bullets to organize points and sub-points.
-- Use simple, plain English words, while keeping technical and domain glossary terms unchanged.
+- Reply in Vietnamese. Keep technical terms in English.
 

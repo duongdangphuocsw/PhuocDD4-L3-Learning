@@ -139,23 +139,23 @@ Skill chạy bằng chính tools và permissions của agent. Tư duy quan trọ
 3. **Đối chiếu script với [.gemini/coding-convention.md](./.gemini/coding-convention.md)** (SRP, early returns, báo lỗi tường minh, không hardcode secret/path, có unit tests).
 
 ### Các bước thực hành
-- [ ] Tạo `ai-factory/skills/qc-test-case-gen/scripts/validate_test_cases.py`:
+- [x] Tạo `ai-factory/skills/qc-test-case-gen/scripts/validate_test_cases.py`:
   - Đầu vào: `--stories <stories.json>` và `--cases <cases.json>`.
   - Kiểm tra: hợp lệ theo JSON schema, `tc_id` duy nhất, mọi `story_id` đều tồn tại trong stories đầu vào, mỗi AC có >= 1 test case, mỗi story đủ `positive` + `negative` + `boundary`.
   - Trả `exit 0` kèm JSON tóm tắt nếu đạt; trả `exit 1` kèm danh sách lỗi cụ thể để sửa nếu trượt.
-- [ ] Tạo `ai-factory/skills/qc-test-case-gen/scripts/export_test_cases.py`:
+- [x] Tạo `ai-factory/skills/qc-test-case-gen/scripts/export_test_cases.py`:
   - Đầu vào: `--cases <cases.json> --format <json|csv> --out-dir <dir>`.
   - Kiểm tra an toàn: gọi validate `--cases` trước, từ chối `--format` không hỗ trợ hoặc `--out-dir` nằm ngoài thư mục export cho phép (chặn path traversal), từ chối ghi đè nếu không truyền `--overwrite`.
-- [ ] Viết unit tests (`ai-factory/skills/qc-test-case-gen/scripts/test_scripts.py`) phủ các ca: dữ liệu hợp lệ, thiếu coverage, JSON lỗi, sai format, và chặn path traversal.
-- [ ] Cập nhật Step 4 của `qc-test-case-gen/SKILL.md` bắt buộc agent chạy `validate_test_cases.py` và `export_test_cases.py` thay vì tự kiểm tra hoặc tự ghi CSV.
-- [ ] Viết hồ sơ nộp bài tại `2. Skill/S05 - Skill runtime: tools, scripts & permissions/report.md` gồm:
+- [x] Viết unit tests (`ai-factory/skills/qc-test-case-gen/tests/test_scripts.py`) phủ các ca: dữ liệu hợp lệ, thiếu coverage, JSON lỗi, sai format, và chặn path traversal.
+- [x] Cập nhật Step 4 của `qc-test-case-gen/SKILL.md` bắt buộc agent chạy `validate_test_cases.py` và `export_test_cases.py` thay vì tự kiểm tra hoặc tự ghi CSV.
+- [x] Viết hồ sơ nộp bài tại `2. Skill/S05 - Skill runtime: tools, scripts & permissions/report.md` gồm:
   - Link tới `SKILL.md`, 2 scripts và unit tests.
   - **Bảng quyền (Permission Matrix):** `Tool / Script | Scope | Risk Level | Vì sao cần | Cách giảm rủi ro / Vì sao dùng script cố định`.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` S05 — Checkpoint)
-- [ ] Giải thích được rõ skill đang dùng những quyền nào và vì sao cần từng quyền.
-- [ ] Thao tác dễ hỏng hoặc phá huỷ (validate, export file, kiểm tra path) chạy bằng script cố định, không để agent tự ứng biến.
-- [ ] Unit tests của các script chạy pass toàn bộ.
+- [x] Giải thích được rõ skill đang dùng những quyền nào và vì sao cần từng quyền.
+- [x] Thao tác dễ hỏng hoặc phá huỷ (validate, export file, kiểm tra path) chạy bằng script cố định, không để agent tự ứng biến.
+- [x] Unit tests của các script chạy pass toàn bộ.
 
 ### Lỗi thường gặp
 - Script chỉ in `"Error"` chung chung mà không chỉ rõ trường nào sai (làm hỏng vòng tự sửa của agent).
@@ -229,7 +229,7 @@ Skill cũng xuống cấp như code khi model thay đổi hoặc quy chuẩn c�
 - [x] `Task 0` — Tạo xong bộ fixture dùng chung của AI Factory (`sample-prd-booking.md`, `sample-stories-booking.json`) và symlink skill.
 - [x] `S04` — Hoàn thiện mô tả trigger & kiểm chứng không kích hoạt nhầm.
 - [x] `S06` — Hoàn thiện workflow `qc-test-case-gen` + vòng tự sửa có giới hạn kèm log chạy thực tế.
-- [ ] `S05` *(Checkpoint)* — Hoàn thiện `validate_test_cases.py`, `export_test_cases.py`, unit tests và bảng quyền sẵn sàng cho mentor duyệt.
+- [x] `S05` *(Checkpoint)* — Hoàn thiện `validate_test_cases.py`, `export_test_cases.py`, unit tests và bảng quyền sẵn sàng cho mentor duyệt.
 - [ ] `S03` — Hoàn thiện đánh giá baseline vs có skill, test trigger, test từ chối an toàn và review script.
 - [ ] `S07` *(Checkpoint)* — Có owner, semver, `CHANGELOG.md` và PR `v1.1.0` kèm kết quả eval sẵn sàng cho mentor duyệt.
 - [ ] Cập nhật trạng thái hoàn thành trong [roadmap.md](./roadmap.md) và [plan.md](./plan.md) sau khi xong.
