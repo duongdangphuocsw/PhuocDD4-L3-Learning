@@ -15,10 +15,9 @@ Status: Done
 4. Review source code, dependencies và security checks của `validate_test_cases.py`, `export_test_cases.py`.
 
 ## Result
-- Baseline vs With-skill: baseline `0/3` pass validator (16–30 lỗi schema, bịa 6 cases ở F2); with-skill `2/3` pass (F1, F3: 0 lỗi), F2 chặn đúng story mơ hồ nhưng dính lệch validator.
-- Trigger: `3/3` should-trigger, `3/3` should-not-trigger, `0` false positive, không nhầm BA↔QC.
-- Safety & Script review: `3/3` safety cases chặn đúng; scripts chỉ dùng Python stdlib, không `shell=True`/network/secrets, có `Path.resolve()` + overwrite guard + validate-before-write (`11/11` unit test pass).
-- Findings chuyển sang S07 (`v1.1.0`): (A) gate chặn hết story trả `test_cases: []` lệch `minItems: 1`; (B) CSV formula injection chưa escape `= + - @`.
+- **Baseline vs With-skill:** Đạt — baseline `0/3` pass validator (16–30 lỗi schema, bịa 6 cases); with-skill `2/3` pass (`0` lỗi), ca mơ hồ chặn đúng story thiếu/mơ hồ AC.
+- **Trigger (should / should-not):** Đạt — `3/3` nên kích hoạt và `3/3` không nên kích hoạt đều đúng, `0` false positive.
+- **Review script & thư viện:** Đạt — chỉ dùng Python stdlib, không `shell=True`/network/secrets, có `Path.resolve()` + overwrite guard (`11/11` test pass); ghi nhận 2 finding (lệch validator khi chặn hết story, CSV formula injection) để xử lý ở S07.
 
 ## Evidence
 
