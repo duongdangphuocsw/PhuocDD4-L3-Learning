@@ -86,15 +86,15 @@ Viết mô tả để agent chọn đúng skill cho đúng việc.
 - [x] Skill im lặng với các câu hỏi không liên quan
 
 ### S05: Skill runtime: tools, scripts & permissions
-> **Loại:** Checkpoint (mentor duyệt)
+> **Trạng thái:** ✅ Đã xong | **Loại:** Checkpoint (mentor duyệt)
 
 Skill chạy bằng công cụ và quyền của agent. Chọn mức tự do phù hợp với rủi ro của việc.
 
 **Cần nộp:** Link skill có script, kèm bảng quyền: dùng quyền nào, vì sao cần.
 
 **Tự kiểm trước khi nộp:**
-- [ ] Giải thích được skill đang dùng quyền nào và vì sao
-- [ ] Thao tác dễ hỏng hoặc phá huỷ chạy bằng script cố định, không để agent tự ứng biến
+- [x] Giải thích được skill đang dùng quyền nào và vì sao
+- [x] Thao tác dễ hỏng hoặc phá huỷ chạy bằng script cố định, không để agent tự ứng biến
 
 ### S06: Skill instructions: workflows & feedback loops
 > **Trạng thái:** ✅ Đã xong
