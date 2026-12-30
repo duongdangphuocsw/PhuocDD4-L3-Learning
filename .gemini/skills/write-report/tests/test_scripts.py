@@ -27,6 +27,13 @@ Status: Done
 ## Submission
 - Skill: [SKILL.md](skill.md)
 
+## Steps
+1. Tạo script validate và export.
+2. Viết unit test.
+
+## Result
+- Chạy bằng script cố định, 11/11 test pass.
+
 ## Evidence
 | a | b |
 """
@@ -68,11 +75,21 @@ class LintTest(unittest.TestCase):
         self.assertTrue(any("portability" in e for e in errors))
         self.assertTrue(any("placeholder" in e for e in errors))
 
-    def test_empty_evidence(self):
-        self.assertTrue(any("evidence" in e for e in self.run_lint(GOOD.split("## Evidence")[0])))
+    def test_empty_required_sections(self):
+        for heading, key in (
+            ("## Steps", "steps"),
+            ("## Result", "result"),
+            ("## Evidence", "evidence"),
+        ):
+            trimmed = GOOD.split(heading)[0]
+            self.assertTrue(any(key in e for e in self.run_lint(trimmed)))
+
+    def test_optional_blockers(self):
+        with_blockers = GOOD + "\n## Blockers\n- Chờ quyền truy cập.\n"
+        self.assertEqual(self.run_lint(with_blockers), [])
 
     def test_too_long(self):
-        self.assertTrue(any("length" in e for e in self.run_lint(GOOD + "x\n" * 40)))
+        self.assertTrue(any("length" in e for e in self.run_lint(GOOD + "x\n" * 60)))
 
 
 if __name__ == "__main__":

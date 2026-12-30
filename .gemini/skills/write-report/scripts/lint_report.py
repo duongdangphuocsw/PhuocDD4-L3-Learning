@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-MAX_LINES = 40
+MAX_LINES = 60
 LINK = re.compile(r"\[[^\]]+\]\(([^)\s]+)\)")
 ABSOLUTE = ("/Users/", "file://")
 PLACEHOLDER = re.compile(r"\b(TODO|TBD)\b")
@@ -42,8 +42,9 @@ def lint(report: Path) -> list[str]:
     submission = "\n".join(section(lines, "submission"))
     if not LINK.search(submission):
         errors.append("submission: needs at least one link")
-    if not "".join(section(lines, "evidence")).strip():
-        errors.append("evidence: section missing or empty")
+    for required in ("steps", "result", "evidence"):
+        if not "".join(section(lines, required)).strip():
+            errors.append(f"{required}: section missing or empty")
     for target in LINK.findall(text):
         if target.startswith(("http://", "https://", "#", "mailto:")):
             continue

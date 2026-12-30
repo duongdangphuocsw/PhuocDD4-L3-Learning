@@ -13,10 +13,13 @@ description: >-
 
 Writes `report.md` for one roadmap item. Short: reviewer sees what was submitted and the evidence.
 
-## Format (max 40 lines)
-Use [report-template.md](./references/report-template.md):
-- `# <ID>: <Title>` + one-line status.
+## Format (max 60 lines)
+Use [report-template.md](./references/report-template.md). Keep headings in English; write body content in Vietnamese while keeping English technical/glossary terms (e.g. `Done`, `Partial`, `Blockers`, `script`, `test`, `log`, `PR`, `link`):
+- `# <ID>: <Tiêu đề>` + one-line `Status: Done | Partial (<phần còn thiếu>)`.
 - `## Submission`: one relative link per `Cần nộp` item.
+- `## Steps`: short numbered steps of what was done (optional short sub-bullets).
+- `## Result`: short bullets of outcomes and test/verification summary.
+- `## Blockers` (optional): include only if there are blockers or missing parts; omit otherwise.
 - `## Evidence`: one small table or one short log (max ~25 lines, key lines only).
 - No self-check, no notes, no prose paragraphs, no copied code.
 
@@ -34,7 +37,7 @@ Use [report-template.md](./references/report-template.md):
 4. **Gather evidence.** Read only the linked files (logs, results, SKILL.md).
    - Pick evidence that makes each criterion checkable (use `criteria` as a guide, do not copy them).
    - Evidence type follows `deliverable` wording: table, log, image, PR/repo link.
-   - Missing evidence: never invent results. Mark `Status: Partial (<what is missing>)` and tell the user.
+   - Missing evidence: never invent results. Mark `Status: Partial (<phần còn thiếu>)`, list under `## Blockers`, and tell the user.
 5. **Write.** Repo-relative links only. Never `/Users/...` or `file://`.
 6. **Lint loop (max 3 iterations).**
    ```bash
