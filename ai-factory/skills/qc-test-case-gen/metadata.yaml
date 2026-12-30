@@ -1,0 +1,19 @@
+name: qc-test-case-gen
+version: 1.0.0
+status: active
+owner: "@duongdangphuocsw"
+reviewers:
+  - "@duongdangphuocsw"
+last_reviewed: "2026-12-30"
+review_cadence_days: 90
+compatibility:
+  python: ">=3.12"
+  dependencies: "stdlib-only"
+deprecation_policy:
+  notice_period_days: 30
+  process: >-
+    Mark status as deprecated with sunset_date and replacement skill in
+    metadata.yaml and CHANGELOG.md, notify consumers, keep read-only support
+    for 30 days, then archive after sunset_date.
+  sunset_date: null
+  replacement: null
