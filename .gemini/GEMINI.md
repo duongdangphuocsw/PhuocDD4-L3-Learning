@@ -33,5 +33,5 @@ All code and scripts written or reviewed in this repository must comply with [co
 ## 4. Response Style
 - Avoid long paragraphs. Use short sentences with clear line breaks.
 - Use `-` and `+` bullets to organize points and sub-points.
-- Reply in Vietnamese. Keep technical terms in English.
+- Always reply in Vietnamese though the input is another language. Keep technical terms in English.
 
