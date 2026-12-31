@@ -1,0 +1,58 @@
+### 1. valid call
+call: get_issue {"issue_id": "ISS-101"}
+{
+  "is_error": false,
+  "data": {
+    "issue_id": "ISS-101",
+    "story_id": "US-001",
+    "title": "Return HTTP 409 on overlapping booking submissions",
+    "status": "done",
+    "priority": "high",
+    "assignee": "linh.tran",
+    "labels": [
+      "backend",
+      "booking",
+      "concurrency"
+    ],
+    "description": "Concurrent booking requests for room R-101 on overlapping time slots must fail atomically with HTTP 409 Conflict instead of creating double-bookings.",
+    "updated_at": "2026-05-01T09:15:00Z"
+  },
+  "error_code": null,
+  "message": null,
+  "fix_hint": null
+}
+
+### 2. invalid call (model mistake)
+call: get_issue {"issue_id": "101", "assignee_email": "x@y.z"}
+{
+  "is_error": true,
+  "data": null,
+  "error_code": "INVALID_ARGUMENTS",
+  "message": "Invalid arguments - field 'issue_id': String should match pattern '^ISS-\\d{3,}$'; field 'assignee_email': Extra inputs are not permitted",
+  "fix_hint": "Fix the listed fields and retry. Allowed fields and formats are in the tool's input_schema; do not send fields that are not in the schema."
+}
+
+### 3. corrected retry
+call: get_issue {"issue_id": "ISS-101"}
+{
+  "is_error": false,
+  "data": {
+    "issue_id": "ISS-101",
+    "story_id": "US-001",
+    "title": "Return HTTP 409 on overlapping booking submissions",
+    "status": "done",
+    "priority": "high",
+    "assignee": "linh.tran",
+    "labels": [
+      "backend",
+      "booking",
+      "concurrency"
+    ],
+    "description": "Concurrent booking requests for room R-101 on overlapping time slots must fail atomically with HTTP 409 Conflict instead of creating double-bookings.",
+    "updated_at": "2026-05-01T09:15:00Z"
+  },
+  "error_code": null,
+  "message": null,
+  "fix_hint": null
+}
+

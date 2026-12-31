@@ -81,23 +81,23 @@ Model chỉ **đề xuất** tên tool và tham số JSON; **host** mới là n�
 3. **Giữ SRP sạch sẽ:** Tách hẳn `schemas.py` (contract), `store.py` (I/O an toàn với `Path.resolve()` allow-list), và `tools.py` (validate + dispatch + chuẩn hoá `ToolResult`).
 
 ### Các bước thực hành
-- [ ] Tạo `ai-factory/mcp_servers/artifact_ticket/schemas.py`:
+- [x] Tạo `ai-factory/mcp_servers/artifact_ticket/schemas.py`:
   - Định nghĩa Pydantic input models (`ConfigDict(extra="forbid")`) với `Field(description=...)`, regex pattern (`^ISS-\d{3,}$`, `^US-\d{3,}$`), `Literal` cho `artifact_type`, `status`, `priority`, và giới hạn `limit` (`ge=1, le=50`).
   - Định nghĩa `ToolResult` chuẩn: `is_error: bool`, `data: dict | list | None`, `error_code: str | None`, `message: str | None`, `fix_hint: str | None`.
-- [ ] Tạo `ai-factory/mcp_servers/artifact_ticket/store.py` để đọc `sample-prd-booking.md`, `sample-stories-booking.json`, `sample-issues-booking.json` (chặn path traversal bằng `Path.resolve()`) và lưu draft tickets vào một thư mục sandbox cho phép (ví dụ `ai-factory/exports/draft_tickets/`).
-- [ ] Tạo `ai-factory/mcp_servers/artifact_ticket/tools.py`:
+- [x] Tạo `ai-factory/mcp_servers/artifact_ticket/store.py` để đọc `sample-prd-booking.md`, `sample-stories-booking.json`, `sample-issues-booking.json` (chặn path traversal bằng `Path.resolve()`) và lưu draft tickets vào một thư mục sandbox cho phép (ví dụ `ai-factory/exports/draft_tickets/`).
+- [x] Tạo `ai-factory/mcp_servers/artifact_ticket/tools.py`:
   - Đăng ký metadata (tên, mô tả rõ mục đích + phạm vi + JSON Schema xuất từ Pydantic) cho 6 tool.
   - Viết hàm `dispatch_tool(tool_name, raw_args)` chạy validation ở host trước khi gọi handler; chuyển mọi `ValidationError` / `KeyError` / `NotFound` thành `ToolResult(is_error=True, ...)` có `fix_hint` cụ thể, không để exception thô thoát ra ngoài.
-- [ ] Viết unit tests tại `ai-factory/mcp_servers/artifact_ticket/tests/test_tools.py` phủ:
+- [x] Viết unit tests tại `ai-factory/mcp_servers/artifact_ticket/tests/test_tools.py` phủ:
   - Gọi hợp lệ cho từng tool (bao gồm `get_issue`, `search_issues`, `list_stories`, `get_artifact`, `create_draft_ticket`).
   - Gọi sai định dạng `issue_id`, sai enum `status`, thiếu required field, truyền field lạ (`extra="forbid"`), `limit` vượt biên, và tra `issue_id` không tồn tại.
-- [ ] Chạy thực tế và lưu log minh hoạ: **1 lần gọi đúng** (`is_error: false`) và **1 lần gọi sai → nhận `is_error: true` kèm lý do → gọi lại thành công**.
-- [ ] Viết hồ sơ nộp bài tại `3. Tool-MCP/T01 - Tool schemas/report.md` kèm link code (`schemas.py`, `tools.py`, `tests/test_tools.py`) và log 2 lượt gọi trên.
+- [x] Chạy thực tế và lưu log minh hoạ: **1 lần gọi đúng** (`is_error: false`) và **1 lần gọi sai → nhận `is_error: true` kèm lý do → gọi lại thành công**.
+- [x] Viết hồ sơ nộp bài tại `3. Tool-MCP/T01 - Tool schemas/report.md` kèm link code (`schemas.py`, `tools.py`, `tests/test_tools.py`) và log 2 lượt gọi trên.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` T01 — Checkpoint)
-- [ ] Mô tả tool rõ ràng, input được validate theo schema ở phía host trước khi thực thi.
-- [ ] Lỗi trả về có `is_error` kèm lý do và gợi ý đủ để model tự sửa được.
-- [ ] Unit tests trong `tests/test_tools.py` chạy pass toàn bộ.
+- [x] Mô tả tool rõ ràng, input được validate theo schema ở phía host trước khi thực thi.
+- [x] Lỗi trả về có `is_error` kèm lý do và gợi ý đủ để model tự sửa được.
+- [x] Unit tests trong `tests/test_tools.py` chạy pass toàn bộ.
 
 ### Lỗi thường gặp
 - Không bật `extra="forbid"` khiến tham số model tự bịa bị âm thầm bỏ qua thay vì báo lỗi.
