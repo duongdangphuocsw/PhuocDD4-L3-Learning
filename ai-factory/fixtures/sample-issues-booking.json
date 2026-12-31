@@ -1,0 +1,73 @@
+{
+  "project": "meeting-room-booking",
+  "source_stories": "ai-factory/fixtures/sample-stories-booking.json",
+  "version": "1.0",
+  "issues": [
+    {
+      "issue_id": "ISS-101",
+      "story_id": "US-001",
+      "title": "Return HTTP 409 on overlapping booking submissions",
+      "status": "done",
+      "priority": "high",
+      "assignee": "linh.tran",
+      "labels": ["backend", "booking", "concurrency"],
+      "description": "Concurrent booking requests for room R-101 on overlapping time slots must fail atomically with HTTP 409 Conflict instead of creating double-bookings.",
+      "updated_at": "2026-05-01T09:15:00Z"
+    },
+    {
+      "issue_id": "ISS-102",
+      "story_id": "US-001",
+      "title": "Validate 15-minute increment and 30-day advance limit",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "minh.nguyen",
+      "labels": ["backend", "validation"],
+      "description": "Reject booking requests shorter than 15 minutes, longer than 4 hours, misaligned with 15-minute slots, in the past, or more than 30 days ahead with HTTP 400.",
+      "updated_at": "2026-05-02T14:30:00Z"
+    },
+    {
+      "issue_id": "ISS-103",
+      "story_id": "US-002",
+      "title": "Block non-owner non-admin users from cancelling bookings",
+      "status": "open",
+      "priority": "critical",
+      "assignee": "phuoc.duong",
+      "labels": ["security", "authorization", "cancellation"],
+      "description": "Ensure Employee B receives HTTP 403 Forbidden when attempting to cancel a booking owned by Employee A without the Office Admin role.",
+      "updated_at": "2026-05-03T08:45:00Z"
+    },
+    {
+      "issue_id": "ISS-104",
+      "story_id": "US-002",
+      "title": "Audit log missing actor_id on admin cancellation",
+      "status": "open",
+      "priority": "low",
+      "assignee": "an.le",
+      "labels": ["audit", "observability"],
+      "description": "When an Office Admin cancels another employee's upcoming booking, record both the actor_id and target booking owner in the audit entry.",
+      "updated_at": "2026-05-03T11:20:00Z"
+    },
+    {
+      "issue_id": "ISS-105",
+      "story_id": "US-003",
+      "title": "Atomic rollback fails on conflicting recurring occurrence",
+      "status": "blocked",
+      "priority": "critical",
+      "assignee": "linh.tran",
+      "labels": ["backend", "recurring", "transaction"],
+      "description": "Creating weekly recurring bookings for 4+ occurrences partially persists earlier slots when occurrence #3 conflicts. Blocked pending DB transaction isolation review.",
+      "updated_at": "2026-05-04T16:10:00Z"
+    },
+    {
+      "issue_id": "ISS-106",
+      "story_id": "US-003",
+      "title": "Clarify timezone DST handling for 8-week recurring series",
+      "status": "blocked",
+      "priority": "medium",
+      "assignee": "huy.pham",
+      "labels": ["recurring", "timezone", "needs-ba-review"],
+      "description": "Confirm UTC storage vs Asia/Ho_Chi_Minh display rules when exporting recurring booking conflict dates.",
+      "updated_at": "2026-05-05T10:00:00Z"
+    }
+  ]
+}
