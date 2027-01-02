@@ -175,30 +175,30 @@ Trong hệ thống agent, **model là thực thể có thể bị thao túng (un
    - Tiêm token giả (`Bearer fake_live_token_98765`, `api_key=sk-test-secret-xyz`) vào metadata/args/context rồi chạy toàn bộ chuỗi gọi → quét toàn bộ file trace & stderr để chứng minh chuỗi bí mật bị thay thành `[REDACTED]` 100%.
 
 ### Các bước thực hành
-- [ ] Tạo `ai-factory/mcp_servers/artifact_ticket/policy_rules.json` với `default_decision: "deny"` và luật theo từng vai trò:
+- [x] Tạo `ai-factory/mcp_servers/artifact_ticket/policy_rules.json` với `default_decision: "deny"` và luật theo từng vai trò:
   - `readonly-connector` (khớp trực tiếp bài mẫu `roadmap.md`): `allow` (`get_artifact`, `list_stories`, `get_issue`, `search_issues`), `deny` (`create_draft_ticket`, `delete_artifact`).
   - `ba-worker` & `qc-worker`: `allow` 4 tool đọc, `ask` (`create_draft_ticket`), `deny` (`delete_artifact`).
   - `admin`: `allow` 4 tool đọc, `ask` (`create_draft_ticket`, `delete_artifact`).
-- [ ] Tạo `ai-factory/mcp_servers/artifact_ticket/redactor.py`:
+- [x] Tạo `ai-factory/mcp_servers/artifact_ticket/redactor.py`:
   - Che đệ quy mọi trường có tên nhạy cảm (`token`, `api_key`, `authorization`, `secret`, `password`, `credential`) ở mọi độ sâu dict/list.
   - Quét regex che các chuỗi token phổ biến (`Bearer ...`, `sk-...`, `ghp_...`, `AIza...`) ngay cả khi nằm lẫn trong chuỗi văn bản tự do hoặc thông báo lỗi.
-- [ ] Tạo `ai-factory/mcp_servers/artifact_ticket/policy.py`:
+- [x] Tạo `ai-factory/mcp_servers/artifact_ticket/policy.py`:
   - Đọc `policy_rules.json`, đánh giá `(role, tool_name, approved)` → trả quyết định `ALLOW | ASK | DENY`.
   - Ghi structured audit trace (định dạng JSONL) đã đi qua `redactor.py` gồm `ts`, `trace_id`, `role`, `tool`, `decision`, `args_redacted`, `is_error`, `error_code`.
-- [ ] Tích hợp `policy.py` làm cổng kiểm tra bắt buộc trong `server.py` (đọc role từ biến môi trường/cấu hình phía host như `MCP_WORKER_ROLE`, **không** nhận `role` từ tham số do model truyền vào!).
-- [ ] Viết security unit tests tại `ai-factory/mcp_servers/artifact_ticket/tests/test_policy.py` phủ:
+- [x] Tích hợp `policy.py` làm cổng kiểm tra bắt buộc trong `server.py` (đọc role từ biến môi trường/cấu hình phía host như `MCP_WORKER_ROLE`, **không** nhận `role` từ tham số do model truyền vào!).
+- [x] Viết security unit tests tại `ai-factory/mcp_servers/artifact_ticket/tests/test_policy.py` phủ:
   - `readonly-connector` đọc issue → `allow` (thành công).
   - `ba-worker` gọi `create_draft_ticket` chưa duyệt → `ask` (`APPROVAL_REQUIRED`, không tạo file); khi đã duyệt → thành công.
   - `readonly-connector` và `ba-worker` gọi `delete_artifact` → `deny` (`is_error=True`, `PERMISSION_DENIED`, dữ liệu gốc nguyên vẹn).
   - Gọi tool không có trong config → `deny` (default-deny).
   - Tiêm các token giả (top-level, nested dict, string `Bearer ...`, error message) → kiểm tra toàn bộ nội dung file trace và stderr chứa `[REDACTED]` và **không chứa** bất kỳ secret gốc nào.
-- [ ] Chạy test thực tế, lưu lại log của **lần gọi bị từ chối** (`delete_artifact`) và kết quả kiểm tra trace không lộ token.
-- [ ] Viết hồ sơ nộp bài tại `3. Tool-MCP/T03 - MCP permissions/report.md` kèm link `policy_rules.json`, `policy.py`, `redactor.py`, `tests/test_policy.py`, log bị từ chối và bằng chứng trace sạch.
+- [x] Chạy test thực tế, lưu lại log của **lần gọi bị từ chối** (`delete_artifact`) và kết quả kiểm tra trace không lộ token.
+- [x] Viết hồ sơ nộp bài tại `3. Tool-MCP/T03 - MCP permissions/report.md` kèm link `policy_rules.json`, `policy.py`, `redactor.py`, `tests/test_policy.py`, log bị từ chối và bằng chứng trace sạch.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` T03 — Checkpoint)
-- [ ] Chỉ cấp quyền tối thiểu (default-deny), có đủ luật `allow / ask / deny` thực thi ở phía server/host.
-- [ ] `role` do host/server gắn qua cấu hình/môi trường, model không thể tự nâng quyền qua tham số tool.
-- [ ] Test gọi bị từ chối đạt, và kiểm tra xác nhận token/credential không xuất hiện trong trace.
+- [x] Chỉ cấp quyền tối thiểu (default-deny), có đủ luật `allow / ask / deny` thực thi ở phía server/host.
+- [x] `role` do host/server gắn qua cấu hình/môi trường, model không thể tự nâng quyền qua tham số tool.
+- [x] Test gọi bị từ chối đạt, và kiểm tra xác nhận token/credential không xuất hiện trong trace.
 
 ### Lỗi thường gặp
 - Cho phép model truyền tham số `role="admin"` vào input tool → phá vỡ hoàn toàn mô hình bảo mật.
@@ -246,6 +246,6 @@ Không chỉ chứng minh từng mảnh chạy riêng lẻ, bước này đo kh�
 - [x] `Task 0` — Tạo xong `sample-issues-booking.json`, môi trường Python 3.12+ và `requirements.txt` ghim version.
 - [ ] `T01` *(Checkpoint)* — Hoàn thiện Pydantic schemas, host-side validation (`is_error` kèm `fix_hint`), unit tests và log gọi đúng/sai sẵn sàng cho mentor duyệt.
 - [x] `T02` *(Checkpoint)* — Hoàn thiện Artifact & Ticket MCP Server (`tools`, `resources`, `prompts`), client gọi thành công (có ảnh/video minh chứng) và tài liệu so sánh `stdio` vs `Streamable HTTP`.
-- [ ] `T03` *(Checkpoint)* — Hoàn thiện `policy_rules.json` (`allow / ask / deny`, default-deny), `policy.py`, `redactor.py`, security tests và bằng chứng từ chối quyền + trace sạch không lộ token.
+- [x] `T03` *(Checkpoint)* — Hoàn thiện `policy_rules.json` (`allow / ask / deny`, default-deny), `policy.py`, `redactor.py`, security tests và bằng chứng từ chối quyền + trace sạch không lộ token.
 - [ ] `Task 4 (Module Gate)` — Đạt ngưỡng độ chính xác chọn tool & tham số trên bộ có nhãn (`>= 90%`), 100% test từ chối quyền đạt, 0 credential trong trace.
 - [ ] Cập nhật trạng thái hoàn thành trong [roadmap.md](./roadmap.md) và [plan.md](./plan.md) sau khi xong.

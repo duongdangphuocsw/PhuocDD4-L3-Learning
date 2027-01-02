@@ -1,0 +1,59 @@
+{
+  "default_decision": "deny",
+  "roles": {
+    "readonly-connector": {
+      "allow": [
+        "get_artifact",
+        "list_stories",
+        "get_issue",
+        "search_issues"
+      ],
+      "ask": [],
+      "deny": [
+        "create_draft_ticket",
+        "delete_artifact"
+      ]
+    },
+    "ba-worker": {
+      "allow": [
+        "get_artifact",
+        "list_stories",
+        "get_issue",
+        "search_issues"
+      ],
+      "ask": [
+        "create_draft_ticket"
+      ],
+      "deny": [
+        "delete_artifact"
+      ]
+    },
+    "qc-worker": {
+      "allow": [
+        "get_artifact",
+        "list_stories",
+        "get_issue",
+        "search_issues"
+      ],
+      "ask": [
+        "create_draft_ticket"
+      ],
+      "deny": [
+        "delete_artifact"
+      ]
+    },
+    "admin": {
+      "allow": [
+        "get_artifact",
+        "list_stories",
+        "get_issue",
+        "search_issues"
+      ],
+      "ask": [
+        "create_draft_ticket",
+        "delete_artifact"
+      ],
+      "deny": []
+    }
+  }
+}

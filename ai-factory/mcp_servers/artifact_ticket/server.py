@@ -14,10 +14,26 @@ from mcp.server import Server, ServerRequestContext
 from mcp.server.stdio import stdio_server
 
 import store
-from tools import dispatch_tool, list_tool_definitions
+from policy import PolicyEngine, get_host_role, is_tool_preapproved
+from redactor import redact_text
+from tools import list_tool_definitions
+
+
+class _RedactingFilter(logging.Filter):
+    """Ensure no credential/token leaks into stderr logs."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.msg = redact_text(record.getMessage())
+        record.args = ()
+        return True
+
 
 logging.basicConfig(stream=sys.stderr, level=logging.INFO)
+for _handler in logging.getLogger().handlers:
+    _handler.addFilter(_RedactingFilter())
+
 logger = logging.getLogger("artifact_ticket")
+_policy_engine = PolicyEngine()
 
 PROJECT = "meeting-room-booking"
 VERSION = "v1.0"
@@ -48,7 +64,12 @@ async def handle_list_tools(
 async def handle_call_tool(
     ctx: ServerRequestContext[Any], params: types.CallToolRequestParams
 ) -> types.CallToolResult:
-    result = dispatch_tool(params.name, params.arguments or {})
+    result = _policy_engine.execute(
+        role=get_host_role(),
+        tool_name=params.name,
+        raw_args=params.arguments or {},
+        approved=is_tool_preapproved(params.name),
+    )
     payload = json.dumps(result.model_dump(exclude_none=True), ensure_ascii=False)
     return types.CallToolResult(
         content=[types.TextContent(text=payload)], is_error=result.is_error
