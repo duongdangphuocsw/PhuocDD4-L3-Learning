@@ -113,16 +113,16 @@
 
 ## Checklist
 
-- [ ] 1.1 Sửa tham chiếu `output.md` (P01)
-- [ ] 1.2 Di chuyển folder P02
-- [ ] 1.3 Sửa bug `make-todolist-v2-prompt.md`
-- [ ] 1.4 Holdout: thêm case khó, chứng minh delta
-- [ ] 1.5 Chạy P03 Test Case 1, 3, 4
-- [ ] 1.6 Bảng Prompt-only vs Code-enforced
-- [ ] 2.1 `tool_call.schema.json`
-- [ ] 2.2 Cập nhật `validate_tool_call.py` + self-test
-- [ ] 2.3 Chuẩn hoá thứ tự prompt + ghi chú caching
-- [ ] 2.4 Audience, rationale, bỏ shouted rules
-- [ ] 3.1 `source_quote`, `insufficient_evidence`, accuracy vs abstention
-- [ ] 3.2 `reasoning-sweep.md`
-- [ ] 3.3 `prompt_template.py` + test
+- [x] 1.1 Sửa tham chiếu `output.md` (P01)
+- [x] 1.2 Di chuyển folder P02
+- [x] 1.3 Sửa bug `make-todolist-v2-prompt.md`
+- [x] 1.4 Holdout: thêm case khó, chứng minh delta
+- [x] 1.5 Chạy P03 Test Case 1, 3, 4
+- [x] 1.6 Bảng Prompt-only vs Code-enforced
+- [x] 2.1 `tool_call.schema.json`
+- [x] 2.2 Cập nhật `validate_tool_call.py` + self-test
+- [x] 2.3 Chuẩn hoá thứ tự prompt + ghi chú caching
+- [x] 2.4 Audience, rationale, bỏ shouted rules
+- [x] 3.1 `source_quote`, `insufficient_evidence`, accuracy vs abstention
+- [x] 3.2 `reasoning-sweep.md`
+- [x] 3.3 `prompt_template.py` + test

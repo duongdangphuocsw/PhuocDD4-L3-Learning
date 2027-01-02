@@ -1,6 +1,6 @@
-# Test Suite & Simulated Outputs for `reminders-todo-system-prompt.md`
+# Test Suite & Simulated Outputs for `make-todolist-prompt.md`
 
-- **System Prompt:** `./reminders-todo-system-prompt.md`
+- **System Prompt:** `./make-todolist-prompt.md`
 - **Reference `<current_date>`:** `2026-12-24` (Thursday)
 
 ---

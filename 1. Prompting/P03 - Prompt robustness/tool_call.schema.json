@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duongdangphuocsw/PhuocDD4-L3-Learning/1.%20Prompting/P03%20-%20Prompt%20robustness/tool_call.schema.json",
+  "title": "TicketToRemindersToolPayload",
+  "description": "Strict schema for Stage 2 ticket-to-reminders tool calls with escape hatches and verbatim grounding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "tool_calls", "clarification"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "cannot_extract", "insufficient_evidence"]
+    },
+    "tool_calls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/toolCall"
+      }
+    },
+    "clarification": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 400
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "ok" } }
+      },
+      "then": {
+        "properties": {
+          "tool_calls": { "minItems": 1 },
+          "clarification": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "enum": ["cannot_extract", "insufficient_evidence"] } }
+      },
+      "then": {
+        "properties": {
+          "tool_calls": { "maxItems": 0 },
+          "clarification": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "toolCall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "args"],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "enum": ["create_reminder"]
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "date", "time", "priority", "source_quote"],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "time": {
+              "type": "string",
+              "pattern": "^[0-9]{2}:[0-9]{2}$"
+            },
+            "priority": {
+              "type": "string",
+              "enum": ["None", "Low", "Medium", "High"]
+            },
+            "source_quote": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          }
+        }
+      }
+    }
+  }
+}
