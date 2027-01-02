@@ -127,7 +127,7 @@ Về **transport**:
 3. **Nhớ nguyên tắc vàng của `stdio`:** `stdout` là kênh dành riêng cho JSON-RPC frames — bất kỳ lệnh `print()` nào ghi ra `stdout` cũng sẽ làm gãy kết nối MCP. Mọi log debug phải ghi ra `stderr`.
 
 ### Các bước thực hành
-- [ ] Tạo `ai-factory/mcp_servers/artifact_ticket/server.py` dùng `mcp` Python SDK (chạy mặc định qua `stdio`), expose đầy đủ 3 primitives:
+- [x] Tạo `ai-factory/mcp_servers/artifact_ticket/server.py` dùng `mcp` Python SDK (chạy mặc định qua `stdio`), expose đầy đủ 3 primitives:
   - **Tools:** toàn bộ tool đã định nghĩa ở `T01` (`get_artifact`, `list_stories`, `get_issue`, `search_issues`, `create_draft_ticket`, `delete_artifact`), trả chuẩn `CallToolResult(..., isError=result.is_error)`.
   - **Resources:**
     - `artifact://meeting-room-booking/prd/v1.0`
@@ -136,18 +136,18 @@ Về **transport**:
   - **Prompts:**
     - `review_story_readiness(story_id)` — mẫu review story theo tiêu chí INVEST & AC rõ ràng.
     - `draft_qa_checklist(story_id)` — mẫu lập checklist kiểm thử từ story và các issue liên quan.
-- [ ] Viết integration test `ai-factory/mcp_servers/artifact_ticket/tests/test_server.py` dùng MCP Python Client kết nối thật qua `stdio` để kiểm tra đủ 6 thao tác: `list_tools`, `call_tool` (cả valid và `isError=True`), `list_resources`, `read_resource`, `list_prompts`, `get_prompt`.
-- [ ] Cấu hình kết nối server với một MCP Client thật (ví dụ khai báo trong `.gemini/settings.json` bằng lệnh tương đối/portable, hoặc chạy qua MCP Inspector), thực hiện gọi `search_issues` và đọc 1 resource, rồi chụp ảnh màn hình hoặc quay clip ngắn lưu tại `3. Tool-MCP/T02 - MCP architecture/evidences/`.
-- [ ] Tạo `ai-factory/mcp_servers/artifact_ticket/README.md` gồm:
+- [x] Viết integration test `ai-factory/mcp_servers/artifact_ticket/tests/test_server.py` dùng MCP Python Client kết nối thật qua `stdio` để kiểm tra đủ 6 thao tác: `list_tools`, `call_tool` (cả valid và `isError=True`), `list_resources`, `read_resource`, `list_prompts`, `get_prompt`.
+- [x] Cấu hình kết nối server với một MCP Client thật (ví dụ khai báo trong `.gemini/settings.json` bằng lệnh tương đối/portable, hoặc chạy qua MCP Inspector), thực hiện gọi `search_issues` và đọc 1 resource, rồi chụp ảnh màn hình hoặc quay clip ngắn lưu tại `3. Tool-MCP/T02 - MCP architecture/evidences/`.
+- [x] Tạo `ai-factory/mcp_servers/artifact_ticket/README.md` gồm:
   - Sơ đồ kiến trúc `Host ↔ MCP Client ↔ Artifact/Ticket MCP Server ↔ Fixtures/Store`.
   - Bảng phân biệt `tools`, `resources`, `prompts` gắn với ví dụ cụ thể trong server này.
   - Bảng so sánh `stdio` vs `Streamable HTTP` và lý do AI Factory chọn `stdio` cho local/sandbox hiện tại, chuyển sang `Streamable HTTP` khi dựng MCP Gateway tập trung ở Phase 7+.
-- [ ] Viết hồ sơ nộp bài tại `3. Tool-MCP/T02 - MCP architecture/report.md` kèm link code server, link `README.md` và ảnh/video client gọi được server.
+- [x] Viết hồ sơ nộp bài tại `3. Tool-MCP/T02 - MCP architecture/report.md` kèm link code server, link `README.md` và ảnh/video client gọi được server.
 
 ### Tự kiểm trước khi nộp (`roadmap.md` T02 — Checkpoint)
-- [ ] MCP server chạy được và có ảnh hoặc video minh chứng client gọi thành công server.
-- [ ] Phân biệt rõ `tools`, `resources` và `prompts` (thể hiện cả trong code lẫn giải thích).
-- [ ] Giải thích rõ khi nào dùng `stdio`, khi nào dùng `Streamable HTTP`.
+- [x] MCP server chạy được và có ảnh hoặc video minh chứng client gọi thành công server.
+- [x] Phân biệt rõ `tools`, `resources` và `prompts` (thể hiện cả trong code lẫn giải thích).
+- [x] Giải thích rõ khi nào dùng `stdio`, khi nào dùng `Streamable HTTP`.
 
 ### Lỗi thường gặp
 - Gọi `print()` debug ra `stdout` khi chạy `stdio` → client báo lỗi parse JSON-RPC.
@@ -245,7 +245,7 @@ Không chỉ chứng minh từng mảnh chạy riêng lẻ, bước này đo kh�
 
 - [x] `Task 0` — Tạo xong `sample-issues-booking.json`, môi trường Python 3.12+ và `requirements.txt` ghim version.
 - [ ] `T01` *(Checkpoint)* — Hoàn thiện Pydantic schemas, host-side validation (`is_error` kèm `fix_hint`), unit tests và log gọi đúng/sai sẵn sàng cho mentor duyệt.
-- [ ] `T02` *(Checkpoint)* — Hoàn thiện Artifact & Ticket MCP Server (`tools`, `resources`, `prompts`), client gọi thành công (có ảnh/video minh chứng) và tài liệu so sánh `stdio` vs `Streamable HTTP`.
+- [x] `T02` *(Checkpoint)* — Hoàn thiện Artifact & Ticket MCP Server (`tools`, `resources`, `prompts`), client gọi thành công (có ảnh/video minh chứng) và tài liệu so sánh `stdio` vs `Streamable HTTP`.
 - [ ] `T03` *(Checkpoint)* — Hoàn thiện `policy_rules.json` (`allow / ask / deny`, default-deny), `policy.py`, `redactor.py`, security tests và bằng chứng từ chối quyền + trace sạch không lộ token.
 - [ ] `Task 4 (Module Gate)` — Đạt ngưỡng độ chính xác chọn tool & tham số trên bộ có nhãn (`>= 90%`), 100% test từ chối quyền đạt, 0 credential trong trace.
 - [ ] Cập nhật trạng thái hoàn thành trong [roadmap.md](./roadmap.md) và [plan.md](./plan.md) sau khi xong.

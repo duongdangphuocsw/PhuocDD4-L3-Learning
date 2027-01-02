@@ -1,0 +1,11 @@
+$ .venv/bin/python demo.py   (exit code 0)
+
+tools: ['get_artifact', 'list_stories', 'get_issue', 'search_issues', 'create_draft_ticket', 'delete_artifact']
+resources: ['artifact://meeting-room-booking/prd/v1.0', 'artifact://meeting-room-booking/stories/v1.0', 'artifact://meeting-room-booking/issues/v1.0']
+prompts: ['review_story_readiness', 'draft_qa_checklist']
+
+call_tool search_issues(status=blocked): is_error = False
+  ISS-105 blocked - Atomic rollback fails on conflicting recurring occurrence
+  ISS-106 blocked - Clarify timezone DST handling for 8-week recurring series
+
+read_resource issues/v1.0: 3260 chars

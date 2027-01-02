@@ -6,5 +6,10 @@
       "respectGitIgnore": true
     }
   },
-  "mcpServers": {}
+  "mcpServers": {
+    "artifact-ticket": {
+      "command": ".venv/bin/python",
+      "args": ["ai-factory/mcp_servers/artifact_ticket/server.py"]
+    }
+  }
 }

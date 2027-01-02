@@ -1,0 +1,20 @@
+== list_tools: ['get_artifact', 'list_stories', 'get_issue', 'search_issues', 'create_draft_ticket', 'delete_artifact']
+== list_resources: ['artifact://meeting-room-booking/prd/v1.0', 'artifact://meeting-room-booking/stories/v1.0', 'artifact://meeting-room-booking/issues/v1.0']
+== list_prompts: ['review_story_readiness', 'draft_qa_checklist']
+== call_tool search_issues(status=blocked) is_error = False
+{"is_error": false, "data": [{"issue_id": "ISS-105", "story_id": "US-003", "title": "Atomic rollback fails on conflicting recurring occurrence", "status": "blocked", "priority": "critical", "assignee": "linh.tran", "labels": ["backend", "recurring", "transaction"], "description": "Creating weekly recurring bookings for 4+ occurrences partially persists earlier slots when occurrence #3 conflicts. Blocked pending DB transaction isolation review.", "updated_at": "2026-05-04T16:10:00Z"}, {"issue_id": "ISS-106", "story_id": "US-003", "title": "Clarify timezone DST handling for 8-week recurring seri
+== call_tool get_issue(issue_id=101) is_error = True
+{"is_error": true, "error_code": "INVALID_ARGUMENTS", "message": "Invalid arguments - field 'issue_id': String should match pattern '^ISS-\\d{3,}$'", "fix_hint": "Fix the listed fields and retry. Allowed fields and formats are in the tool's input_schema; do not send fields that are not in the schema."}
+== read_resource stories/v1.0 (first 200 chars):
+{
+  "project": "meeting-room-booking",
+  "source_prd": "ai-factory/fixtures/sample-prd-booking.md",
+  "version": "1.0",
+  "stories": [
+    {
+      "story_id": "US-001",
+      "title": "Book an availab
+== get_prompt review_story_readiness (first 200 chars):
+Review the user story below.
+1. Score each INVEST criterion (Independent, Negotiable, Valuable, Estimable, Small, Testable) as pass/fail with one-line reason.
+2. Check every acceptance criterion is sp
