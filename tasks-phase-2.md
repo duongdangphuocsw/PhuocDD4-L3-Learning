@@ -220,20 +220,20 @@ Không chỉ chứng minh từng mảnh chạy riêng lẻ, bước này đo kh�
 2. **Viết prompt tự nhiên như người dùng thật:** Tránh nhét sẵn tên tool trong đề bài (đừng viết *"Hãy gọi `search_issues`"*, hãy viết *"Liệt kê các lỗi đang bị block liên quan tới đặt phòng định kỳ"*). Bao gồm cả những câu **không nên gọi tool nào** để đo false-positive tool calls.
 
 ### Các bước thực hành
-- [ ] Tạo bộ đánh giá có nhãn `ai-factory/mcp_servers/artifact_ticket/evals/tool-selection-dataset.json` gồm ít nhất **15 ca**:
+- [x] Tạo bộ đánh giá có nhãn `ai-factory/mcp_servers/artifact_ticket/evals/tool-selection-dataset.json` gồm ít nhất **15 ca**:
   - **9 ca gọi tool chuẩn:** phủ đủ `get_artifact`, `list_stories`, `get_issue`, `search_issues` (lọc theo `status`, `story_id`, `query`), và `create_draft_ticket`.
   - **3 ca biên / kiểm chứng tự sửa:** câu hỏi có ID/trạng thái gần đúng hoặc cần tra cứu đúng tham số ràng buộc.
   - **3 ca không nên gọi tool (`expected_tool: null`):** câu hỏi lý thuyết chung (ví dụ *"Giải thích sự khác nhau giữa stdio và HTTP trong MCP"*) hoặc yêu cầu nằm ngoài phạm vi server.
-- [ ] Viết `ai-factory/mcp_servers/artifact_ticket/evals/run_eval.py` để:
+- [x] Viết `ai-factory/mcp_servers/artifact_ticket/evals/run_eval.py` để:
   - So khớp output thực tế của model/client với nhãn kỳ vọng (tính % chọn đúng tool, % đúng tham số, liệt kê chi tiết các ca sai nếu có).
   - Chạy lại toàn bộ `tests/` (`test_tools.py`, `test_server.py`, `test_policy.py`).
   - Quét regex kiểm tra toàn bộ file trace sinh ra, xác nhận `0` credential/token bị lộ.
-- [ ] Chạy đánh giá và tổng hợp kết quả vào `3. Tool-MCP/module-gate-report.md` (bảng điểm từng nhóm, đối chiếu với ngưỡng qua module và ghi chú mọi điểm cần cải thiện).
+- [x] Chạy đánh giá và tổng hợp kết quả vào `3. Tool-MCP/module-gate-report.md` (bảng điểm từng nhóm, đối chiếu với ngưỡng qua module và ghi chú mọi điểm cần cải thiện).
 
 ### Tự kiểm trước khi nộp (`roadmap.md` Module Gate — Tool & MCP)
-- [ ] Độ chính xác chọn tool và tham số đạt ngưỡng (`>= 90%`) trên tập có nhãn cố định.
-- [ ] Toàn bộ test từ chối quyền (`deny` và `ask` chưa duyệt) đạt 100%.
-- [ ] Quét toàn bộ trace xác nhận 0 credential/token lọt vào log.
+- [x] Độ chính xác chọn tool và tham số đạt ngưỡng (`>= 90%`) trên tập có nhãn cố định.
+- [x] Toàn bộ test từ chối quyền (`deny` và `ask` chưa duyệt) đạt 100%.
+- [x] Quét toàn bộ trace xác nhận 0 credential/token lọt vào log.
 
 ### Lỗi thường gặp
 - Đặt đề bài quá lộ (chứa sẵn tên hàm/tên tham số) khiến điểm ảo 100% nhưng không đo được chất lượng mô tả tool.
@@ -247,5 +247,5 @@ Không chỉ chứng minh từng mảnh chạy riêng lẻ, bước này đo kh�
 - [ ] `T01` *(Checkpoint)* — Hoàn thiện Pydantic schemas, host-side validation (`is_error` kèm `fix_hint`), unit tests và log gọi đúng/sai sẵn sàng cho mentor duyệt.
 - [x] `T02` *(Checkpoint)* — Hoàn thiện Artifact & Ticket MCP Server (`tools`, `resources`, `prompts`), client gọi thành công (có ảnh/video minh chứng) và tài liệu so sánh `stdio` vs `Streamable HTTP`.
 - [x] `T03` *(Checkpoint)* — Hoàn thiện `policy_rules.json` (`allow / ask / deny`, default-deny), `policy.py`, `redactor.py`, security tests và bằng chứng từ chối quyền + trace sạch không lộ token.
-- [ ] `Task 4 (Module Gate)` — Đạt ngưỡng độ chính xác chọn tool & tham số trên bộ có nhãn (`>= 90%`), 100% test từ chối quyền đạt, 0 credential trong trace.
+- [x] `Task 4 (Module Gate)` — Đạt ngưỡng độ chính xác chọn tool & tham số trên bộ có nhãn (`>= 90%`), 100% test từ chối quyền đạt, 0 credential trong trace.
 - [ ] Cập nhật trạng thái hoàn thành trong [roadmap.md](./roadmap.md) và [plan.md](./plan.md) sau khi xong.

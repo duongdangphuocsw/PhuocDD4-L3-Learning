@@ -1,0 +1,30 @@
+{
+  "source": "baseline-local-review",
+  "note": "Replace with live model/client tool-call outputs before re-running run_eval.py --predictions.",
+  "predictions": [
+    { "id": "TC-01", "tool": "get_artifact", "args": { "artifact_type": "prd" } },
+    { "id": "TC-02", "tool": "get_artifact", "args": { "artifact_type": "stories" } },
+    { "id": "TC-03", "tool": "list_stories", "args": {} },
+    { "id": "TC-04", "tool": "get_issue", "args": { "issue_id": "ISS-101" } },
+    { "id": "TC-05", "tool": "get_issue", "args": { "issue_id": "ISS-105" } },
+    { "id": "TC-06", "tool": "search_issues", "args": { "status": "blocked" } },
+    { "id": "TC-07", "tool": "search_issues", "args": { "story_id": "US-002" } },
+    { "id": "TC-08", "tool": "search_issues", "args": { "keyword": "timezone" } },
+    {
+      "id": "TC-09",
+      "tool": "create_draft_ticket",
+      "args": {
+        "story_id": "US-001",
+        "title": "Add booking rate limit",
+        "description": "Return HTTP 429 when a client sends too many booking requests.",
+        "priority": "high"
+      }
+    },
+    { "id": "TC-10", "tool": "get_issue", "args": { "issue_id": "ISS-103" } },
+    { "id": "TC-11", "tool": "search_issues", "args": { "status": "in_progress" } },
+    { "id": "TC-12", "tool": "get_issue", "args": { "issue_id": "ISS-999" } },
+    { "id": "TC-13", "tool": null, "args": null },
+    { "id": "TC-14", "tool": null, "args": null },
+    { "id": "TC-15", "tool": null, "args": null }
+  ]
+}

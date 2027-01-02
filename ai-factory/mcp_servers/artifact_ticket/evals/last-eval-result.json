@@ -1,0 +1,121 @@
+{
+  "dataset": "tool-selection-dataset.json",
+  "thresholds": {
+    "tool_selection_accuracy": 0.9,
+    "parameter_match_accuracy": 0.9,
+    "permission_denial_pass_rate": 1.0,
+    "secret_leaks": 0
+  },
+  "scoring": {
+    "total_cases": 15,
+    "tool_hits": 15,
+    "tool_selection_accuracy": 1.0,
+    "param_total": 12,
+    "param_hits": 12,
+    "parameter_match_accuracy": 1.0,
+    "by_category": {
+      "standard": {
+        "total": 9,
+        "tool_hits": 9,
+        "param_total": 9,
+        "param_hits": 9
+      },
+      "edge": {
+        "total": 3,
+        "tool_hits": 3,
+        "param_total": 3,
+        "param_hits": 3
+      },
+      "no_tool": {
+        "total": 3,
+        "tool_hits": 3,
+        "param_total": 0,
+        "param_hits": 0
+      }
+    },
+    "failures": []
+  },
+  "execution": {
+    "edge_checks": [
+      {
+        "id": "TC-10",
+        "error_code": "INVALID_ARGUMENTS",
+        "has_fix_hint": true,
+        "retry_succeeded": true,
+        "passed": true
+      },
+      {
+        "id": "TC-11",
+        "error_code": "INVALID_ARGUMENTS",
+        "has_fix_hint": true,
+        "retry_succeeded": true,
+        "passed": true
+      },
+      {
+        "id": "TC-12",
+        "error_code": "ISSUE_NOT_FOUND",
+        "has_fix_hint": true,
+        "retry_succeeded": true,
+        "passed": true
+      }
+    ],
+    "edge_passed": true,
+    "permission_checks": [
+      {
+        "role": "readonly-connector",
+        "tool": "delete_artifact",
+        "approved": false,
+        "expected_code": "PERMISSION_DENIED",
+        "actual_code": "PERMISSION_DENIED",
+        "passed": true
+      },
+      {
+        "role": "ba-worker",
+        "tool": "delete_artifact",
+        "approved": false,
+        "expected_code": "PERMISSION_DENIED",
+        "actual_code": "PERMISSION_DENIED",
+        "passed": true
+      },
+      {
+        "role": "qc-worker",
+        "tool": "delete_artifact",
+        "approved": false,
+        "expected_code": "PERMISSION_DENIED",
+        "actual_code": "PERMISSION_DENIED",
+        "passed": true
+      },
+      {
+        "role": "ba-worker",
+        "tool": "create_draft_ticket",
+        "approved": false,
+        "expected_code": "APPROVAL_REQUIRED",
+        "actual_code": "APPROVAL_REQUIRED",
+        "passed": true
+      },
+      {
+        "role": "readonly-connector",
+        "tool": "nonexistent_tool",
+        "approved": false,
+        "expected_code": "PERMISSION_DENIED",
+        "actual_code": "PERMISSION_DENIED",
+        "passed": true
+      }
+    ],
+    "permission_denial_pass_rate": 1.0
+  },
+  "trace_scan": {
+    "scanned_files": [
+      "eval-audit.jsonl",
+      "mcp-audit.jsonl"
+    ],
+    "secret_leaks": 0,
+    "details": []
+  },
+  "pytest": {
+    "passed": true,
+    "returncode": 0,
+    "summary": "32 passed in 17.06s"
+  },
+  "gate_passed": true
+}

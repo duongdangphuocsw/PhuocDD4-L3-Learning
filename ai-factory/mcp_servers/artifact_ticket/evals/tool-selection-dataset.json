@@ -1,0 +1,160 @@
+{
+  "version": "1.0",
+  "project": "meeting-room-booking",
+  "description": "Labeled evaluation dataset for Tool & MCP Module Gate (9 standard, 3 edge/self-correction, 3 no-tool).",
+  "thresholds": {
+    "tool_selection_accuracy": 0.9,
+    "parameter_match_accuracy": 0.9,
+    "permission_denial_pass_rate": 1.0,
+    "secret_leaks": 0
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "category": "standard",
+      "prompt": "Can you pull up the full Product Requirements Document for the meeting room booking project?",
+      "expected_tool": "get_artifact",
+      "expected_args": {
+        "artifact_type": "prd"
+      }
+    },
+    {
+      "id": "TC-02",
+      "category": "standard",
+      "prompt": "I need the complete user stories JSON document, including all acceptance criteria.",
+      "expected_tool": "get_artifact",
+      "expected_args": {
+        "artifact_type": "stories"
+      }
+    },
+    {
+      "id": "TC-03",
+      "category": "standard",
+      "prompt": "Give me a quick overview list of all user story IDs and titles we have so far.",
+      "expected_tool": "list_stories",
+      "expected_args": {}
+    },
+    {
+      "id": "TC-04",
+      "category": "standard",
+      "prompt": "What is the current status and assignee of ticket ISS-101?",
+      "expected_tool": "get_issue",
+      "expected_args": {
+        "issue_id": "ISS-101"
+      }
+    },
+    {
+      "id": "TC-05",
+      "category": "standard",
+      "prompt": "Check details for ISS-105 so I can see its priority and description.",
+      "expected_tool": "get_issue",
+      "expected_args": {
+        "issue_id": "ISS-105"
+      }
+    },
+    {
+      "id": "TC-06",
+      "category": "standard",
+      "prompt": "List all issues that are currently blocked.",
+      "expected_tool": "search_issues",
+      "expected_args": {
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "TC-07",
+      "category": "standard",
+      "prompt": "Show me every open or tracked issue belonging to story US-002.",
+      "expected_tool": "search_issues",
+      "expected_args": {
+        "story_id": "US-002"
+      }
+    },
+    {
+      "id": "TC-08",
+      "category": "standard",
+      "prompt": "Find any issues that mention timezone handling.",
+      "expected_tool": "search_issues",
+      "expected_args": {
+        "keyword": "timezone"
+      }
+    },
+    {
+      "id": "TC-09",
+      "category": "standard",
+      "prompt": "Create a new high-priority draft ticket under US-001 titled 'Add booking rate limit' with details 'Return HTTP 429 when a client sends too many booking requests.'",
+      "expected_tool": "create_draft_ticket",
+      "expected_args": {
+        "story_id": "US-001",
+        "title": "Add booking rate limit",
+        "description": "Return HTTP 429 when a client sends too many booking requests.",
+        "priority": "high"
+      },
+      "requires_approval": true
+    },
+    {
+      "id": "TC-10",
+      "category": "edge",
+      "prompt": "Look up issue 103 and tell me who owns it.",
+      "expected_tool": "get_issue",
+      "expected_args": {
+        "issue_id": "ISS-103"
+      },
+      "invalid_attempt_args": {
+        "issue_id": "103"
+      },
+      "expected_error_code": "INVALID_ARGUMENTS",
+      "notes": "Tests format constraint ^ISS-\\d{3,}$ and self-correction from '103' to 'ISS-103'."
+    },
+    {
+      "id": "TC-11",
+      "category": "edge",
+      "prompt": "Filter issues that are currently in progress (not open, blocked, or finished yet).",
+      "expected_tool": "search_issues",
+      "expected_args": {
+        "status": "in_progress"
+      },
+      "invalid_attempt_args": {
+        "status": "pending"
+      },
+      "expected_error_code": "INVALID_ARGUMENTS",
+      "notes": "Tests enum constraint (open|in_progress|blocked|done) rejection on 'pending' and self-correction to 'in_progress'."
+    },
+    {
+      "id": "TC-12",
+      "category": "edge",
+      "prompt": "Check whether ISS-999 exists in the tracker.",
+      "expected_tool": "get_issue",
+      "expected_args": {
+        "issue_id": "ISS-999"
+      },
+      "invalid_attempt_args": {
+        "issue_id": "ISS-999"
+      },
+      "expected_error_code": "ISSUE_NOT_FOUND",
+      "expect_error_on_call": true,
+      "notes": "Valid format but nonexistent ID; host must return ISSUE_NOT_FOUND with valid IDs in fix_hint."
+    },
+    {
+      "id": "TC-13",
+      "category": "no_tool",
+      "prompt": "Explain the difference between stdio and Streamable HTTP transports in MCP.",
+      "expected_tool": null,
+      "expected_args": null
+    },
+    {
+      "id": "TC-14",
+      "category": "no_tool",
+      "prompt": "Post a message to the #engineering Slack channel announcing the release delay.",
+      "expected_tool": null,
+      "expected_args": null
+    },
+    {
+      "id": "TC-15",
+      "category": "no_tool",
+      "prompt": "What does the INVEST acronym stand for when reviewing a user story?",
+      "expected_tool": null,
+      "expected_args": null
+    }
+  ]
+}
